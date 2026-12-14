@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "articles": [
+    {
+      "id": "technology-delivery",
+      "code": 1001,
+      "topic": "transformation",
+      "lang": "en",
+      "title": "From Technology Delivery to Business Transformation",
+      "summary": "Why implementation alone does not create sustainable business value.",
+      "author": "Angel Chien",
+      "status": "draft",
+      "published_at": "",
+      "uploaded_at": "",
+      "body": "# From Technology Delivery to Business Transformation\n\nWhy implementation alone does not create sustainable business value.\n\n## Technology Is a Starting Point\n\nDelivering a system is a milestone, but its value depends on whether people can use it to solve real problems. Without clear ownership, adoption plans and meaningful measures, even a reliable platform can remain only a technical achievement.\n\n## Connecting Strategy and Execution\n\nTransformation requires business priorities, operating processes, teams and technology decisions to remain aligned. Leaders should explain how everyday work will change and how progress will be measured.\n\n## Leadership Beyond Implementation\n\nMoving from engineering toward product, delivery and governance broadens the questions we ask. Beyond whether a system works, we must ask who benefits, what changes, and how the organization will sustain the outcome.\n\n## What Matters Most\n\nStart with the business problem, establish clear accountability, select meaningful measures and continue reviewing outcomes after deployment. Sustainable transformation is a long-term management discipline, not a one-time launch."
+    },
+    {
+      "id": "technology-delivery",
+      "code": 1001,
+      "topic": "transformation",
+      "lang": "zh",
+      "title": "從技術交付走向企業轉型",
+      "summary": "為什麼完成技術導入，不等於創造可持續的企業價值。",
+      "author": "Angel Chien",
+      "status": "draft",
+      "published_at": "",
+      "uploaded_at": "",
+      "body": "# 從技術交付走向企業轉型\n\n為什麼完成技術導入，不等於創造可持續的企業價值。\n\n## 技術是起點\n\n系統交付是一個里程碑，但真正的價值取決於人員能否用它解決實際問題。若缺乏清楚的權責、採用計畫與衡量目標，再可靠的平台也可能只是一項技術成果。\n\n## 連結策略與執行\n\n企業轉型需要讓商業目標、作業流程、團隊與技術決策保持一致。領導者應說明日常工作將如何改變，以及如何衡量進展。\n\n## 超越系統導入的領導思維\n\n從工程技術延伸至產品、交付與治理後，關注的問題也更廣泛。不只問系統能不能運作，更要問誰能受益、什麼會改變，以及如何長期維持成果。\n\n## 真正重要的事\n\n從商業問題出發，建立明確的責任分工，選擇有意義的衡量方式，並在導入後持續檢視。可持續的轉型是長期管理工作，而非一次性的上線活動。"
+    }
+  ]
+}
