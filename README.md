@@ -1,3 +1,53 @@
+# Angel Chien Insights V3 | Markdown-driven publishing
+
+20261214
+This is an **upgrade module**, not a replacement for the existing V4 root `index.html`. Preserve all existing portrait, financial-impact, translation, and contact changes.
+
+## Install into `pinchien/personal`
+
+1. Back up the current repository.
+2. Copy `insights/index.html`, `assets/insights.js`, `assets/insights.css`, `scripts/build_insights.py`, and `content/` into the corresponding paths in the repository root.
+3. Replace **only** `.github/workflows/deploy.yml` with the included workflow. It adds the Python build step and full Git history. Keep only this one active Pages workflow. Do not delete other unrelated site assets.
+4. Existing `assets/insights-bridge.js` and the existing root `index.html` may remain unchanged. They already link to `/personal/insights/`.
+5. Commit all changes to `main` and verify Actions > Deploy V4 website to GitHub Pages is green.
+6. Check `/personal/insights/?lang=zh#/transformation/` and `/personal/insights/?lang=zh#/transformation/technology-delivery`.
+
+## How to publish a new article: upload Markdown only
+
+1. Copy `ARTICLE_TEMPLATE.md.example` into `content/<topic>/<slug>.zh.md` and optionally an English `<slug>.en.md`.
+2. Set `id` to the same slug in both languages; use a unique numeric `code`, `topic`, `lang`, `title`, `summary`, `author`, and `status`.
+3. Put all article body content **below the second `---`**. Supported syntax: `#` headings, `##` headings, paragraphs, `-` lists, `**bold**`, `*italic*`.
+4. Commit the new MD file(s) to `main`. GitHub Actions automatically scans `content/**/*.md`, generates `data/insights-manifest.json`, and publishes the updated list and article detail route. No need to edit `insights.js` or manually add HTML pages.
+5. Keep `status: draft` for unpublished articles. For publication set `status: published` and a real `published_at: YYYY-MM-DD` after review. Do not claim publication dates or views for drafts.
+
+## Ordering and dates
+
+- Sort priority: **numeric code descending**, then **first Git commit date for the MD file descending**. This is lexicographic sorting by date only when code ties.
+- The displayed **upload date** comes from the first Git commit adding that Markdown file, using `git log --follow --diff-filter=A`. GitHub checkout uses `fetch-depth: 0` to make this available.
+- Editing an existing MD file does **not** change its upload date. For an editorial updated date, a future field can be added.
+- If building locally outside a Git repository, `uploaded_at: YYYY-MM-DD` can be specified manually; otherwise the date is left blank rather than invented.
+- The **publication date** is a separate field and only shown when `status: published`.
+- Page views remain **Not available** until a real analytics source is integrated.
+
+## Existing URL compatibility
+
+The original `#/transformation/technology-delivery` route continues to work. New articles use `#/topic/id`. This is automatic routing rather than physical per-article HTML files. Independent crawlable HTML pages can be generated in a later SEO upgrade.
+
+## Privacy
+
+Do not put confidential employer/client project details or unpublished sensitive financial calculations into Markdown files in a public GitHub repository, even if status is `draft`. **Draft files in a public repository are public.** Use a private review process before committing.
+
+## Acceptance tests
+
+- [ ] Four topics visible in both languages.
+- [ ] Transformation article list shows code, upload date, status, and no invented view counts.
+- [ ] Article list sorted by larger code first, then later upload date for ties.
+- [ ] Existing technology-delivery URL shows full Chinese/English article from MD.
+- [ ] Article detail shows actual upload date, but no fake publication date for drafts.
+- [ ] Add a test MD with larger code, commit and verify it appears first automatically.
+- [ ] Original V4 homepage, portrait, finance add-on and contact links still work.
+
+
 #ANGEL CHIEN V4 - INSIGHTS V2 MODULE
 
 20261214
