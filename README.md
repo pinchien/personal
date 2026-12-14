@@ -1,3 +1,39 @@
+#ANGEL CHIEN V4 - INSIGHTS V2 MODULE
+
+20261214
+This is a SAFE ADD-ON to the current live V4. It does not replace index.html, portrait, finance add-on, LinkedIn/Email, or translations.
+
+FILES IN ZIP:
+  insights/index.html
+  assets/insights.css
+  assets/insights.js
+  assets/insights-bridge.js
+
+HOW TO INSTALL IN GITHUB (pinchien/personal):
+1. Download and unzip the package.
+2. Upload the entire `insights` folder so its file path is exactly `insights/index.html`.
+3. Upload the three files inside `assets` to the EXISTING root `assets` folder. Do not nest a second assets folder.
+4. Open the existing root `index.html` in GitHub and click Edit.
+5. Immediately BEFORE the final `</body>` tag add the following line exactly ONCE:
+   <script src="assets/insights-bridge.js" defer></script>
+6. Commit to main; confirm ONLY the static deploy.yml workflow publishes to GitHub Pages.
+7. Verify https://pinchien.github.io/personal/insights/ and then click Insights in the V4 menu, and the 4 homepage cards.
+8. Test 4 topic cards -> article list -> draft preview (first article only) -> back; EN/Traditional Chinese; phone layout.
+
+CONTENT STATUS:
+- 9 proposed article titles, grouped under four themes.
+- ONE bilingual editorial sample draft preview is included; it is NOT published.
+- Other articles are planned only and do not have fake full text or publication dates.
+- Views are displayed as 'Not available'. No fictitious analytics values.
+- No GA4 or analytics integration has been added. GitHub Pages alone does not count article views.
+
+FUTURE EDITING:
+- In assets/insights.js, edit `articles` array to add approved article text in bodyEn/bodyZh.
+- For actual publication set status:'published' and published:'YYYY-MM-DD' only after review and approval.
+- For SEO, later migrate final articles to independent HTML paths with canonical URLs. Current hash routes are a practical initial static module.
+- Do not publish confidential employer/client project details.
+
+
 # Angel Chien Executive Website V4
 
 20261210
