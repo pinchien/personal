@@ -1,0 +1,48 @@
+---
+id: new-article-slug
+code: 1002
+topic: transformation
+lang: zh
+title: 新文章標題
+summary: 文章摘要，將顯示在清單與文章內頁。
+author: Angel Chien
+status: draft
+published_at:
+---
+欄位	意義
+status: draft	草稿，尚未正式發表
+status: published	已正式發表
+published_at	正式發表日期，格式為 YYYY-MM-DD
+uploaded_at	GitHub 首次上傳日期，由系統取得
+---
+# 新文章標題
+
+文章開場段落。
+
+## 第一個重點
+
+完整正文。
+
+## 第二個重點
+
+- 重點一
+- 重點二
+
+## 結論
+
+文章結論。
+
+---
+https://www.markdownguide.org/cheat-sheet/
+
+使用 # 表示标题层级，一级标题一个 #，二级两个，以此类推。
+使用 - 表示列表。
+使用 **** 表示加粗文本。
+使用 [!NOTE]、[!TIP]、[!IMPORTANT]、[!WARNING] 和 [!CAUTION] 标签来创建彩色提示块，以突出重要信息。
+使用 [!NOTE] 创建蓝色信息框，表示有用但非关键的额外上下文。
+使用 [!TIP] 创建绿色建议框，表示最佳实践或让读者更轻松的建议。
+使用 [!IMPORTANT] 创建紫色强调框，表示在继续之前必须了解的关键信息。
+使用 [!WARNING] 创建黄色警告框，表示潜在问题或潜在错误。
+使用 [!CAUTION] 创建橙色警告框，表示对某些行动的风险或负面后果的警告。
+这些技巧可以帮助用户更有效地使用 Markdown，提高信息的可读性和易用性。
+---
