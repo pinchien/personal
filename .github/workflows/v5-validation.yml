@@ -39,6 +39,9 @@ jobs:
           python3 scripts/build_insights.py
           python3 -m json.tool data/insights-manifest.json > /dev/null
 
+      - name: Validate Insights structure
+        run: python3 scripts/v5-check-insights-structure.py
+
       - name: Validate Insights sorting and dates
         run: python3 scripts/v5-check-insights.py
 
