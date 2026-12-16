@@ -31,13 +31,12 @@ function inline(text){return esc(text).replace(/\*\*(.+?)\*\*/g,'<strong>$1</str
 function markdown(src){const lines=src.split(/\r?\n/);let out=[],para=[],list=[];const flush=()=>{if(para.length){out.push('<p>'+inline(para.join(' '))+'</p>');para=[]}if(list.length){out.push('<ul>'+list.map(x=>'<li>'+inline(x)+'</li>').join('')+'</ul>');list=[]}};for(const line of lines){let m;if(!line.trim()){flush();continue}if((m=line.match(/^(#{1,4})\s+(.+)$/))){flush();let n=Math.min(m[1].length+1,5);out.push(`<h${n}>${inline(m[2])}</h${n}>`)}else if((m=line.match(/^[-*]\s+(.+)$/))){if(para.length)flush();list.push(m[1])}else{if(list.length)flush();para.push(line.trim())}}flush();return out.join('\n')}
 
 // Prevent duplicate article view counts during page re-rendering
-// Track local article views
 let lastViewedArticle = '';
 function recordLocalArticleView(article) {
   if (!article) return 0;
-  const key = insights_views_${article.code}_${article.lang};
+  const key = `insights_views_${article.code}_${article.lang}`;
   const previous = Number(localStorage.getItem(key)) || 0;
-  // Prevent duplicate counting during re-rendering
+  // Do not count the same article twice during re-rendering
   if (lastViewedArticle === key) {
     return previous;
   }
@@ -46,7 +45,6 @@ function recordLocalArticleView(article) {
   localStorage.setItem(key, String(updated));
   return updated;
 }
-
 function articlePage(topic,id){
   const a=variants(topic).find(x=>x.id===id);
   if(!a){listPage(topic);return}
