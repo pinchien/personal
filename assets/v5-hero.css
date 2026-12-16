@@ -1,0 +1,63 @@
+/*
+ * Angel Chien V5
+ * Phase 1 - Cinematic Hero
+ * Standalone CSS module
+ */
+
+@keyframes v5HeroReveal {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes v5PortraitReveal {
+  from {
+    opacity: 0;
+    transform: scale(1.025);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Animate only when V5 explicitly activates the Hero */
+.v5-hero-active .hero .eyebrow {
+  animation: v5HeroReveal 500ms ease-out both;
+}
+
+.v5-hero-active .hero h1 {
+  animation: v5HeroReveal 650ms ease-out 120ms both;
+}
+
+.v5-hero-active .hero p {
+  animation: v5HeroReveal 650ms ease-out 260ms both;
+}
+
+.v5-hero-active .hero .actions {
+  animation: v5HeroReveal 650ms ease-out 450ms both;
+}
+
+.v5-hero-active .hero .visual {
+  animation: v5PortraitReveal 900ms ease-out 150ms both;
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .v5-hero-active .hero .eyebrow,
+  .v5-hero-active .hero h1,
+  .v5-hero-active .hero p,
+  .v5-hero-active .hero .actions,
+  .v5-hero-active .hero .visual {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
