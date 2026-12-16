@@ -1,0 +1,44 @@
+/*
+ * Angel Chien V5
+ * Phase 1 - Premium Card Hover
+ *
+ * Standalone CSS enhancement.
+ * Does not modify existing V4 content.
+ */
+
+/* Interactive cards */
+#app .section .card {
+  transition:
+    transform var(--v5-duration-fast, 200ms) ease,
+    box-shadow var(--v5-duration-normal, 350ms) ease,
+    border-color var(--v5-duration-fast, 200ms) ease;
+}
+
+/* Hover effects for mouse and trackpad */
+@media (hover: hover) and (pointer: fine) {
+  #app .section .card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(
+      --v5-shadow-hover,
+      0 16px 40px rgba(16, 28, 44, 0.14)
+    );
+    border-color: var(--v5-gold, #C6A77A);
+  }
+}
+
+/* Keyboard accessibility */
+#app .section .card:focus-within {
+  border-color: var(--v5-gold, #C6A77A);
+  box-shadow: 0 0 0 2px rgba(198, 167, 122, 0.25);
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  #app .section .card {
+    transition: none !important;
+  }
+
+  #app .section .card:hover {
+    transform: none !important;
+  }
+}

@@ -1,0 +1,41 @@
+/*
+ * Angel Chien V5
+ * Phase 1 - Scroll Reveal
+ *
+ * Only elements explicitly marked by JavaScript
+ * will receive reveal animations.
+ */
+
+@keyframes v5ScrollReveal {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Initial state remains visible until activated */
+.v5-reveal-ready {
+  opacity: 1;
+}
+
+/* Animate only when entering viewport */
+.v5-reveal-ready.v5-reveal-visible {
+  animation: v5ScrollReveal
+    var(--v5-duration-slow, 700ms)
+    var(--v5-ease-standard, ease-out)
+    both;
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .v5-reveal-ready.v5-reveal-visible {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

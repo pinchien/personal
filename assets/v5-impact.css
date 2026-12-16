@@ -1,0 +1,41 @@
+/*
+ * Angel Chien V5
+ * Phase 1 - Animated Impact Numbers
+ *
+ * Presentation only.
+ * Original impact values remain unchanged.
+ */
+
+/* Numeric emphasis */
+#app .impact b {
+  display: inline-block;
+  font-variant-numeric: tabular-nums;
+  transform-origin: center bottom;
+}
+
+/* Subtle highlight when counting finishes */
+@keyframes v5ImpactHighlight {
+  0% {
+    transform: scale(1);
+  }
+
+  45% {
+    transform: scale(1.055);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+#app .impact b.v5-count-complete {
+  animation: v5ImpactHighlight 350ms ease-out;
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  #app .impact b.v5-count-complete {
+    animation: none !important;
+    transform: none !important;
+  }
+}

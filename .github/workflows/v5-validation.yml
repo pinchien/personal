@@ -1,0 +1,48 @@
+name: V5 Foundation Validation
+
+on:
+  push:
+    branches:
+      - feature/v5-foundation
+      - feature/v5-phase1
+
+  pull_request:
+    branches:
+      - main
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate JavaScript
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+          package-manager-cache: false
+
+      - name: Check JavaScript syntax
+        run: bash scripts/v5-check-js.sh
+
+      - name: Validate Insights Markdown build
+        run: |
+          python3 scripts/build_insights.py
+          python3 -m json.tool data/insights-manifest.json > /dev/null
+
+      - name: Validate Insights structure
+        run: python3 scripts/v5-check-insights-structure.py
+
+      - name: Validate Insights sorting and dates
+        run: python3 scripts/v5-check-insights.py
+
