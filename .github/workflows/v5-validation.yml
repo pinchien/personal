@@ -22,9 +22,12 @@ jobs:
         uses: actions/checkout@v5
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v5
         with:
           node-version: '24'
+          package-manager-cache: false
+        - name: Setup Node.js
+  
 
       - name: Check JavaScript syntax
         run: bash scripts/v5-check-js.sh
