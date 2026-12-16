@@ -8,7 +8,25 @@ const link=(topic,id)=>'#/'+encodeURIComponent(topic)+(id?'/'+encodeURIComponent
 function route(){const parts=location.hash.replace(/^#\/?/,'').split('/').filter(Boolean).map(decodeURIComponent);return {topic:parts[0],id:parts[1]}}
 function variants(topic){const map=new Map();articles.filter(a=>a.topic===topic).forEach(a=>{const old=map.get(a.id)||{};old[a.lang]=a;map.set(a.id,old)});return [...map.values()].map(pair=>pair[language]||pair.en||pair.zh).sort((a,b)=>b.code-a.code||(b.uploaded_at||'').localeCompare(a.uploaded_at||'')||a.id.localeCompare(b.id))}
 function topicsPage(){main.innerHTML=`<section class="hero"><div class="eyebrow">${label('INSIGHTS & PERSPECTIVES','專業觀點與洞察')}</div><h1 class="serif">${label('Perspectives on Technology, Leadership & Transformation','科技、領導與企業轉型觀點')}</h1><p>${label('Explore four areas of strategic thinking.','探索四大專業主題。')}</p></section><div class="grid" style="margin-bottom:90px">${topics.map((t,i)=>`<a class="topic" href="${link(t.id)}"><div class="eyebrow">0${i+1} / ${label('TOPIC','專業主題')}</div><h2 class="serif">${esc(label(t.en,t.zh))}</h2><p>${esc(label(t.descEn,t.descZh))}</p><div class="bottom"><span>${variants(t.id).length} ${label('articles','篇文章')}</span><span>${label('View list →','查看清單 →')}</span></div></a>`).join('')}</div>`}
-function listPage(topic){const t=topics.find(x=>x.id===topic);if(!t){topicsPage();return}const items=variants(topic);main.innerHTML=`<a class="back" href="#/">← ${label('All topics','所有主題')}</a><section class="hero"><div class="eyebrow">${esc(label(t.en.toUpperCase(),t.zh))}</div><h1 class="serif">${esc(label(t.en,t.zh))}</h1><p>${esc(label(t.descEn,t.descZh))}</p><p class="muted">${label('Sorted by article code (descending), then upload date (newest first)','依文章編碼由大到小排序，同編碼依上傳日期由新到舊排序')}</p></section><div class="list">${items.map(a=>`<a class="row" href="${link(topic,a.id)}"><span class="pill">${a.status==='published'?label('PUBLISHED','已發表'):label('DRAFT · NOT PUBLISHED','草稿 · 尚未發表')}</span><h2 class="serif">${esc(a.title)}</h2><p>${esc(a.summary)}</p><div class="meta"><span>${label('Code','編碼')}: ${a.code}</span><span>${label('Uploaded','上傳日期')}: ${esc(a.uploaded_at||label('Not available','尚無資料'))}</span><span>${a.status==='published'?label('Published','發表日期')+': '+esc(a.published_at):label('Not published','尚未發表')}</span><span>${label('Views: Not available','瀏覽次數：尚無資料')}</span><span>→</span></div></a>`).join('')||`<div class="error">${label('No articles yet.','目前尚無文章。')}</div>`}</div>`}
+function listPage(topic){const t=topics.find(x=>x.id===topic);if(!t){topicsPage();return}const items=variants(topic);
+                         main.innerHTML=`<a class="back" href="#/">← ${label('All topics','所有主題')}</a>
+                         <section class="hero"><div class="eyebrow">${esc(label(t.en.toUpperCase(),t.zh))}</div>
+                         <h1 class="serif">${esc(label(t.en,t.zh))}</h1><p>${esc(label(t.descEn,t.descZh))}</p>
+                         <p class="muted">${label('Sorted by article code (descending), then upload date (newest first)','依文章編碼由大到小排序，同編碼依上傳日期由新到舊排序')}</p>
+                         </section><div class="list">${items.map(a=>`<a class="row" href="${link(topic,a.id)}">
+                        <span class="pill">${a.status==='published'?label('PUBLISHED','已發表'):label('DRAFT · NOT PUBLISHED','草稿 · 尚未發表')}</span>
+                        <h2 class="serif">${esc(a.title)}</h2><p>${esc(a.summary)}</p><div class="meta">
+                        <span>${label('Code','編碼')}: ${a.code}</span><span>${label('Uploaded','上傳日期')}: ${esc(a.uploaded_at||label('Not available','尚無資料'))}</span>
+                        <span>${a.status==='published'?label('Published','發表日期')+': '+esc(a.published_at):label('Not published','尚未發表')}</span>
+                        <span>
+                          ${label('Local views', '本機瀏覽次數')}:
+                          ${Number(
+                            localStorage.getItem(
+                              `insights_views_${a.code}_${a.lang}`
+                            )
+                          ) || 0}
+                        </span>
+                        <span>→</span></div></a>`).join('')||`<div class="error">${label('No articles yet.','目前尚無文章。')}</div>`}</div>`}
 function inline(text){return esc(text).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\*(.+?)\*/g,'<em>$1</em>')}
 function markdown(src){const lines=src.split(/\r?\n/);let out=[],para=[],list=[];const flush=()=>{if(para.length){out.push('<p>'+inline(para.join(' '))+'</p>');para=[]}if(list.length){out.push('<ul>'+list.map(x=>'<li>'+inline(x)+'</li>').join('')+'</ul>');list=[]}};for(const line of lines){let m;if(!line.trim()){flush();continue}if((m=line.match(/^(#{1,4})\s+(.+)$/))){flush();let n=Math.min(m[1].length+1,5);out.push(`<h${n}>${inline(m[2])}</h${n}>`)}else if((m=line.match(/^[-*]\s+(.+)$/))){if(para.length)flush();list.push(m[1])}else{if(list.length)flush();para.push(line.trim())}}flush();return out.join('\n')}
 
