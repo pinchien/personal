@@ -33,7 +33,8 @@
     // Same article, even after language switch or re-render, counts only once.
     if (lastRoute === a.route) return;
     lastRoute = a.route;
-    const key = prefix + a.code + '_' + a.lang;
+    const key = prefix + a.code;
+    //const key = prefix + a.code + '_' + a.lang;
     try {
       const previous = Number(localStorage.getItem(key)) || 0;
       localStorage.setItem(key, String(Math.max(0, previous) + 1));
@@ -47,7 +48,8 @@
       const text = row.textContent || '';
       const match = text.match(/(?:Code|編碼):\s*(\d+)/i);
       if (!match) continue;
-      const key = prefix + match[1] + '_' + lang;
+      const key = prefix + match[1];
+      //const key = prefix + match[1] + '_' + lang;
       let views = 0;
       try { views = Math.max(0, Number(localStorage.getItem(key)) || 0); } catch {}
       const span = [...row.querySelectorAll('.meta span')].find(el => /Views: Not available|瀏覽次數：尚無資料|Local views|本機瀏覽次數/.test(el.textContent || ''));
