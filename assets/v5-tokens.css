@@ -1,0 +1,76 @@
+/*
+ * Angel Chien V5
+ * Shared Design Tokens
+ * Phase 0 - Foundation
+ *
+ * This file defines design variables only.
+ * It does not modify existing website styles.
+ */
+
+:root {
+
+  /* Brand Colors */
+  --v5-navy: #101C2C;
+  --v5-gold: #C6A77A;
+  --v5-cream: #F7F6F2;
+
+  /* Text Colors */
+  --v5-text-primary: #101C2C;
+  --v5-text-secondary: #606975;
+
+  /* Surface Colors */
+  --v5-surface-primary: #FFFFFF;
+  --v5-surface-secondary: #F7F6F2;
+
+  /* Borders */
+  --v5-border: #E1DDD4;
+
+  /* Typography */
+  --v5-font-heading: "Playfair Display", serif;
+  --v5-font-body: "Inter", "Noto Sans TC", sans-serif;
+
+  /* Spacing */
+  --v5-space-xs: 4px;
+  --v5-space-sm: 8px;
+  --v5-space-md: 16px;
+  --v5-space-lg: 24px;
+  --v5-space-xl: 40px;
+  --v5-space-2xl: 64px;
+
+  /* Border Radius */
+  --v5-radius-sm: 4px;
+  --v5-radius-md: 8px;
+  --v5-radius-lg: 16px;
+
+  /* Shadows */
+  --v5-shadow-card:
+    0 8px 24px rgba(16, 28, 44, 0.08);
+
+  --v5-shadow-hover:
+    0 16px 40px rgba(16, 28, 44, 0.14);
+
+  /* Animation */
+  --v5-duration-fast: 200ms;
+  --v5-duration-normal: 350ms;
+  --v5-duration-slow: 700ms;
+
+  --v5-ease-standard:
+    cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Layout */
+  --v5-content-max: 1190px;
+  --v5-article-max: 790px;
+
+  /* Z-index */
+  --v5-z-header: 10;
+  --v5-z-modal: 30;
+}
+
+/* Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --v5-duration-fast: 0ms;
+    --v5-duration-normal: 0ms;
+    --v5-duration-slow: 0ms;
+  }
+}
