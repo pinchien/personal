@@ -4,9 +4,11 @@ on:
   push:
     branches:
       - feature/v5-foundation
+
   pull_request:
     branches:
       - main
+
   workflow_dispatch:
 
 permissions:
@@ -26,8 +28,6 @@ jobs:
         with:
           node-version: '24'
           package-manager-cache: false
-        - name: Setup Node.js
-  
 
       - name: Check JavaScript syntax
         run: bash scripts/v5-check-js.sh
