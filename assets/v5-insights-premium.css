@@ -351,3 +351,54 @@
     transform: none;
   }
 }
+
+/* =========================================
+   V5 Phase 5B - Article Sharing
+   ========================================= */
+
+.article .share {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin: 36px 0;
+}
+
+.article .share button {
+  min-height: 44px;
+  padding: 10px 20px;
+  border: 1px solid var(--navy);
+  background: transparent;
+  color: var(--navy);
+  font-size: 14px;
+  font-weight: 600;
+  transition: background 200ms ease,
+              color 200ms ease;
+}
+
+.article .share button:hover {
+  background: var(--navy);
+  color: #fff;
+}
+
+.article .share button:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+
+@media (max-width: 680px) {
+  .article .share {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .article .share button {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .article .share button {
+    transition: none;
+  }
+}
