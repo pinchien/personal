@@ -24,7 +24,36 @@ function listPage(topic){const t=topics.find(x=>x.id===topic);if(!t){topicsPage(
 function inline(text){return esc(text).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\*(.+?)\*/g,'<em>$1</em>')}
 function markdown(src){const lines=src.split(/\r?\n/);let out=[],para=[],list=[];const flush=()=>{if(para.length){out.push('<p>'+inline(para.join(' '))+'</p>');para=[]}if(list.length){out.push('<ul>'+list.map(x=>'<li>'+inline(x)+'</li>').join('')+'</ul>');list=[]}};for(const line of lines){let m;if(!line.trim()){flush();continue}if((m=line.match(/^(#{1,4})\s+(.+)$/))){flush();let n=Math.min(m[1].length+1,5);out.push(`<h${n}>${inline(m[2])}</h${n}>`)}else if((m=line.match(/^[-*]\s+(.+)$/))){if(para.length)flush();list.push(m[1])}else{if(list.length)flush();para.push(line.trim())}}flush();return out.join('\n')}
 function articlePage(topic,id){const a=variants(topic).find(x=>x.id===id);if(!a){listPage(topic);return}const t=topics.find(x=>x.id===topic);const isPublished=a.status==='published';main.innerHTML=`<a class="back" href="${link(topic)}">← ${label('Back to article list','返回文章清單')}</a><article class="article"><div class="eyebrow">${esc(label(t?.en.toUpperCase()||topic,t?.zh||topic))} · ${label('Code','編碼')} ${a.code}</div><h1 class="serif">${esc(a.title)}</h1><p class="lead">${esc(a.summary)}</p><p class="meta">${esc(a.author)} · ${label('Uploaded','上傳日期')}: ${esc(a.uploaded_at||label('Not available','尚無資料'))}${isPublished?' · '+label('Published','發表日期')+': '+esc(a.published_at):' · '+label('Editorial draft preview','編輯草稿預覽')}</p>${!isPublished?`<div class="notice">${label('DRAFT PREVIEW · This article is not published. Upload date is not publication date.','草稿預覽 · 此文章尚未正式發表，上傳日期不等於發表日期。')}</div>`:''}<div class="article-body">${markdown(a.body.replace(/^# .+\n?/,''))}</div><div class="share"><button id="copyLink" type="button">${label('Copy article link','複製文章連結')}</button></div><div class="related"><div class="eyebrow">${label('RELATED ARTICLES','相關文章')}</div>${variants(topic).filter(x=>x.id!==id).slice(0,3).map(x=>`<a href="${link(topic,x.id)}">${esc(x.title)} →</a>`).join('')||label('No related articles yet.','目前沒有其他相關文章。')}</div></article>`;document.getElementById('copyLink').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(location.href);document.getElementById('copyLink').textContent=label('Copied','已複製')}catch{document.getElementById('copyLink').textContent=label('Copy from address bar','請從網址列複製')}})}
-function render(){document.documentElement.lang=language==='zh'?'zh-TW':'en';langBtn.textContent=language==='zh'?'EN':'繁中';homeLink.textContent=label('← Back to website','← 返回個人網站');const r=route();if(r.id)articlePage(r.topic,r.id);else if(r.topic)listPage(r.topic);else topicsPage();window.scrollTo(0,0)}
+function render() {
+  document.documentElement.lang = language === 'zh' ? 'zh-TW' : 'en';
+  langBtn.textContent = language === 'zh' ? 'EN' : '繁中';
+  homeLink.textContent = label('← Back to website', '← 返回個人網站');
+
+  const progressApi = window.V5ReadingProgress;
+
+  // Clean up previous article tracking before DOM replacement.
+  progressApi?.stopProgress();
+
+  const r = route();
+
+  if (r.id) {
+    articlePage(r.topic, r.id);
+  } else if (r.topic) {
+    listPage(r.topic);
+  } else {
+    topicsPage();
+  }
+
+  window.scrollTo(0, 0);
+
+  // Start tracking only when an article is displayed.
+  const article = main.querySelector('article.article');
+
+  if (article && progressApi) {
+    progressApi.startProgress(article);
+  }
+}
+
 langBtn.addEventListener('click',()=>{language=language==='en'?'zh':'en';const url=new URL(location.href);url.searchParams.set('lang',language);history.replaceState(null,'',url);render()});window.addEventListener('hashchange',render);
 Promise.all([
   fetch('../data/insights-manifest.json').then(response => {
