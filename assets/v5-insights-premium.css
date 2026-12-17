@@ -97,3 +97,97 @@
     line-height: 1.9;
   }
 }
+
+/* =========================================
+   V5 Phase 5A - Featured Insights
+   ========================================= */
+
+.v5-featured {
+  margin: 12px 0 64px;
+}
+
+.v5-featured > .eyebrow {
+  margin-bottom: 20px;
+}
+
+.v5-featured-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.v5-featured-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 28px;
+  background: #fffefa;
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--gold);
+  transition: transform 250ms ease,
+              box-shadow 250ms ease;
+}
+
+.v5-featured-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 32px rgba(16, 28, 44, 0.08);
+}
+
+.v5-featured-card h2 {
+  font-size: 25px;
+  line-height: 1.35;
+  margin: 22px 0 12px;
+}
+
+.v5-featured-card p {
+  color: #626a74;
+  font-size: 15px;
+  line-height: 1.8;
+  margin-bottom: 24px;
+}
+
+.v5-featured-link {
+  margin-top: auto;
+  color: #8b693d;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.v5-featured-card:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 4px;
+}
+
+@media (max-width: 900px) {
+  .v5-featured-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 680px) {
+  .v5-featured {
+    margin-bottom: 48px;
+  }
+
+  .v5-featured-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .v5-featured-card {
+    padding: 22px;
+  }
+
+  .v5-featured-card h2 {
+    font-size: 23px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .v5-featured-card {
+    transition: none;
+  }
+
+  .v5-featured-card:hover {
+    transform: none;
+  }
+}
