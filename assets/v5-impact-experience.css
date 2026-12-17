@@ -1,0 +1,126 @@
+/*
+ * Angel Chien V5
+ * Phase 2 - Executive Impact Experience
+ *
+ * Preserves V4 and V5 Phase 1 functionality.
+ */
+
+/* Color palette */
+:root {
+  --v5-impact-security: #287DB8;
+  --v5-impact-pmis: #27834C;
+  --v5-impact-document: #7650A0;
+  --v5-impact-testing: #E58A24;
+}
+
+/* Card enhancements */
+#app .impact.v5-impact-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+/* Color assignment */
+#app .impact.v5-impact-card[data-impact="0"] {
+  --impact-color: var(--v5-impact-security);
+}
+
+#app .impact.v5-impact-card[data-impact="1"] {
+  --impact-color: var(--v5-impact-pmis);
+}
+
+#app .impact.v5-impact-card[data-impact="2"] {
+  --impact-color: var(--v5-impact-document);
+}
+
+#app .impact.v5-impact-card[data-impact="3"] {
+  --impact-color: var(--v5-impact-testing);
+}
+
+/* Numeric emphasis */
+#app .impact.v5-impact-card > b {
+  color: var(--impact-color, var(--v5-gold));
+}
+
+/* Progress track */
+.v5-impact-progress {
+  height: 6px;
+  background: #e9e7e2;
+  border-radius: 999px;
+  overflow: hidden;
+  margin: 18px 0;
+}
+
+/* Progress fill */
+.v5-impact-progress-fill {
+  height: 100%;
+  width: 0;
+  background: var(--impact-color);
+  border-radius: inherit;
+  transition: width 800ms ease-out;
+}
+
+/* Activated progress */
+.v5-impact-card.v5-impact-active
+.v5-impact-progress-fill {
+  width: var(--impact-progress, 0%);
+}
+
+/*
+ * Range visualization: 10-30%
+ * Light orange: 0-10%
+ * Striped orange: 10-30%
+ * Gray: 30-100%
+ */
+
+.v5-impact-range .v5-impact-progress-fill {
+  background: linear-gradient(
+    to right,
+    rgba(229, 138, 36, 0.30) 0%,
+    rgba(229, 138, 36, 0.30) 33.333%,
+    var(--impact-color) 33.333%,
+    var(--impact-color) 100%
+  );
+}
+
+.v5-impact-range .v5-impact-progress-fill::after {
+  content: '';
+  display: block;
+  width: 66.667%;
+  height: 100%;
+  margin-left: 33.333%;
+  background: repeating-linear-gradient(
+    45deg,
+    transparent,
+    transparent 6px,
+    rgba(255, 255, 255, 0.45) 6px,
+    rgba(255, 255, 255, 0.45) 10px
+  );
+}
+
+/* Hover refinement */
+@media (hover: hover) and (pointer: fine) {
+  #app .impact.v5-impact-card:hover {
+    border-color: var(--v5-gold, #C6A77A);
+  }
+
+  #app .impact.v5-impact-card button:hover {
+    color: var(--impact-color);
+  }
+}
+
+/* Keyboard focus */
+#app .impact.v5-impact-card:focus-within {
+  border-color: var(--v5-gold, #C6A77A);
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .v5-impact-progress-fill {
+    transition: none !important;
+  }
+
+  .v5-impact-card .v5-impact-progress-fill {
+    width: var(--impact-progress, 0%);
+  }
+}

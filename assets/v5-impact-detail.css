@@ -1,0 +1,79 @@
+/*
+ * Angel Chien V5
+ * Phase 2 - Executive Impact Detail
+ *
+ * Uses existing #modal and .dialog.
+ * Does not modify V4 modal behavior.
+ */
+
+/* Phase 2 dialog */
+#modal .dialog.v5-impact-dialog {
+  max-width: 860px;
+  width: 100%;
+  padding: 36px;
+  border-radius: 14px;
+  border: 1px solid #e4dfd6;
+  box-shadow: 0 24px 70px rgba(16, 28, 44, 0.22);
+}
+
+/* Dialog heading */
+.v5-impact-dialog .v5-detail-heading {
+  margin-bottom: 28px;
+  padding-right: 28px;
+}
+
+.v5-impact-dialog .v5-detail-heading h2 {
+  font-size: clamp(28px, 3vw, 40px);
+  line-height: 1.25;
+  margin: 10px 0;
+}
+
+/* Five information sections */
+.v5-impact-dialog .v5-detail-section {
+  padding: 18px 0;
+  border-top: 1px solid #e5e0d7;
+}
+
+.v5-impact-dialog .v5-detail-section h3 {
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  color: #96703d;
+  margin: 0 0 8px;
+  font-weight: 700;
+}
+
+.v5-impact-dialog .v5-detail-section p {
+  margin: 0;
+  color: #515c68;
+  font-size: 14px;
+  line-height: 1.85;
+}
+
+/* Measured result emphasis */
+.v5-impact-dialog .v5-detail-result {
+  background: #f1eee7;
+  border-left: 3px solid var(--v5-gold, #C6A77A);
+  padding: 18px 20px;
+  margin: 12px 0;
+  border-radius: 0 8px 8px 0;
+}
+
+/* Business value emphasis */
+.v5-impact-dialog .v5-detail-value {
+  background: #f7f2e9;
+  padding: 18px 20px;
+  border-radius: 8px;
+  margin-top: 12px;
+}
+
+/* Close button focus */
+.v5-impact-dialog .close:focus-visible {
+  outline: 3px solid var(--v5-gold, #C6A77A);
+  outline-offset: 4px;
+}
+
+/* Mobile */
+@media (max-width: 680px) {
+  #modal .dialog.v5-impact-dialog {
+    padding: 24px 20px;
+    max-height: 90
