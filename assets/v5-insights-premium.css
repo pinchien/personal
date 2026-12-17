@@ -1,0 +1,99 @@
+/*
+ * Angel Chien V5
+ * Phase 5A - Insights Premium Reading Experience
+ *
+ * Preserve Insights V3 functionality.
+ * Do not modify Markdown parsing or routing.
+ */
+
+/* Premium reading layout */
+.article {
+  max-width: 790px;
+  margin: 0 auto 96px;
+}
+
+/* Article heading */
+.article h1 {
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  margin-bottom: 24px;
+}
+
+/* Lead paragraph */
+.article .lead {
+  font-size: 20px;
+  line-height: 1.8;
+  margin-bottom: 32px;
+}
+
+/* Article body */
+.article-body {
+  margin-top: 36px;
+}
+
+/* Section headings */
+.article-body h2 {
+  margin-top: 48px;
+  margin-bottom: 18px;
+  line-height: 1.35;
+}
+
+/* Paragraph rhythm */
+.article-body p {
+  margin: 0 0 24px;
+  font-size: 17px;
+  line-height: 1.95;
+}
+
+/* Lists */
+.article-body ul,
+.article-body ol {
+  margin: 0 0 28px;
+  padding-left: 26px;
+}
+
+.article-body li {
+  margin-bottom: 10px;
+  line-height: 1.85;
+}
+
+/* Quotes */
+.article-body blockquote {
+  margin: 32px 0;
+  padding: 18px 24px;
+  border-left: 3px solid var(--gold);
+  background: #f1ece4;
+  color: #4d5965;
+}
+
+/* Inline code */
+.article-body :not(pre) > code {
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: #ece8e1;
+  font-size: 0.9em;
+}
+
+/* Responsive reading */
+@media (max-width: 680px) {
+  .article {
+    margin-bottom: 72px;
+  }
+
+  .article h1 {
+    letter-spacing: -0.01em;
+  }
+
+  .article .lead {
+    font-size: 18px;
+  }
+
+  .article-body h2 {
+    margin-top: 38px;
+  }
+
+  .article-body p {
+    font-size: 16px;
+    line-height: 1.9;
+  }
+}
