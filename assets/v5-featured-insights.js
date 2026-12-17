@@ -38,7 +38,40 @@
     return selected;
   }
 
+  function renderFeatured(items, language) {
+    if (!items.length) return '';
+
+    const zh = language === 'zh';
+    const escapeHtml = value =>
+      String(value ?? '').replace(/[&<>"']/g, char => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+      }[char]));
+
+    return `
+      <section class="v5-featured" aria-label="${zh ? '精選文章' : 'Featured Insights'}">
+        <div class="eyebrow">${zh ? '精選文章' : 'FEATURED INSIGHTS'}</div>
+        <div class="v5-featured-grid">
+          ${items.map(article => `
+            <a class="v5-featured-card"
+               href="#/${encodeURIComponent(article.topic)}/${encodeURIComponent(article.id)}">
+              <span class="pill">${zh ? '精選閱讀' : 'FEATURED'}</span>
+              <h2 class="serif">${escapeHtml(article.title)}</h2>
+              <p>${escapeHtml(article.summary)}</p>
+              <span class="v5-featured-link">${zh ? '閱讀文章 →' : 'Read article →'}</span>
+            </a>
+          `).join('')}
+        </div>
+      </section>
+    `;
+  }
+  
   window.V5FeaturedInsights = Object.freeze({
-    selectFeatured
+    selectFeatured,
+    renderFeatured
   });
+  
 })();
