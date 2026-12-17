@@ -1,0 +1,15 @@
+{
+  "_comment": "V5 Phase 5A - Featured Insights configuration.",
+  "_rules": [
+    "Use article ID, not article code.",
+    "Only published articles can appear in Featured Insights.",
+    "Maximum 3 featured articles.",
+    "English and Traditional Chinese share the same featured IDs.",
+    "Do not modify insights-manifest.json manually.",
+    "Unpublished or missing articles must be skipped."
+  ],
+  "schema": 1,
+  "featured": [
+    "technology-delivery"
+  ]
+}
