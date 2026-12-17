@@ -297,3 +297,57 @@
     padding: 12px 0;
   }
 }
+
+/* =========================================
+   V5 Phase 5B - Back to Top
+   ========================================= */
+
+.v5-back-to-top {
+  position: fixed;
+  right: 28px;
+  bottom: 28px;
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  background: var(--navy);
+  color: #fff;
+  font-size: 22px;
+  cursor: pointer;
+  z-index: 900;
+  box-shadow: 0 8px 24px rgba(16, 28, 44, 0.15);
+  transition: transform 200ms ease,
+              box-shadow 200ms ease;
+}
+
+.v5-back-to-top:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(16, 28, 44, 0.22);
+}
+
+.v5-back-to-top:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 4px;
+}
+
+@media (max-width: 680px) {
+  .v5-back-to-top {
+    right: 16px;
+    bottom: 16px;
+    width: 44px;
+    height: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .v5-back-to-top {
+    transition: none;
+  }
+
+  .v5-back-to-top:hover {
+    transform: none;
+  }
+}
