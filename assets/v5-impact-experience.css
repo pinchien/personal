@@ -66,14 +66,35 @@
   width: var(--impact-progress, 0%);
 }
 
-/* Range visualization */
+/*
+ * Range visualization: 10-30%
+ * Light orange: 0-10%
+ * Striped orange: 10-30%
+ * Gray: 30-100%
+ */
+
 .v5-impact-range .v5-impact-progress-fill {
+  background: linear-gradient(
+    to right,
+    rgba(229, 138, 36, 0.30) 0%,
+    rgba(229, 138, 36, 0.30) 33.333%,
+    var(--impact-color) 33.333%,
+    var(--impact-color) 100%
+  );
+}
+
+.v5-impact-range .v5-impact-progress-fill::after {
+  content: '';
+  display: block;
+  width: 66.667%;
+  height: 100%;
+  margin-left: 33.333%;
   background: repeating-linear-gradient(
     45deg,
-    var(--impact-color),
-    var(--impact-color) 7px,
-    rgba(255, 255, 255, 0.35) 7px,
-    rgba(255, 255, 255, 0.35) 11px
+    transparent,
+    transparent 6px,
+    rgba(255, 255, 255, 0.45) 6px,
+    rgba(255, 255, 255, 0.45) 10px
   );
 }
 
