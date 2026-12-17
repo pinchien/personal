@@ -5,7 +5,6 @@ on:
     branches:
       - feature/v5-foundation
       - feature/v5-phase1
-      - feature/v5-phase2
 
   pull_request:
     branches:
