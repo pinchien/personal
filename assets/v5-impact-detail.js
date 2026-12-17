@@ -53,7 +53,9 @@
     // Keep original dialog if new content is unavailable
     if (!source) return;
 
-    const data = window.D?.[language]?.cases?.[index];
+    const data = (typeof D !== 'undefined')
+      ? D?.[language]?.cases?.[index]
+      : null;
 
     if (!data) return;
 
