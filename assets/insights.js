@@ -48,9 +48,11 @@ function render() {
   homeLink.textContent = label('← Back to website', '← 返回個人網站');
 
   const progressApi = window.V5ReadingProgress;
+  const backToTopApi = window.V5BackToTop;
 
   // Clean up previous article tracking before DOM replacement.
   progressApi?.stopProgress();
+  backToTopApi?.removeButton();
 
   const r = route();
 
@@ -70,6 +72,9 @@ function render() {
   if (article && progressApi) {
     progressApi.startProgress(article);
   }
+    if (article && backToTopApi) {
+      backToTopApi.createButton(language);
+    }
 }
 
 langBtn.addEventListener('click',()=>{language=language==='en'?'zh':'en';const url=new URL(location.href);url.searchParams.set('lang',language);history.replaceState(null,'',url);render()});window.addEventListener('hashchange',render);
