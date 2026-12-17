@@ -6,6 +6,7 @@ on:
       - feature/v5-foundation
       - feature/v5-phase1
       - feature/v5-phase2
+      - feature/v5-insights-premium
 
   pull_request:
     branches:
