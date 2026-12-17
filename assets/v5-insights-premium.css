@@ -219,3 +219,81 @@
     transition: none;
   }
 }
+
+/* =========================================
+   V5 Phase 5B - Article Table of Contents
+   ========================================= */
+
+.v5-article-toc {
+  margin: 36px 0;
+  padding: 28px;
+  background: #fffefa;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--gold);
+}
+
+.v5-toc-title {
+  margin-bottom: 18px;
+  color: #8b693d;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.v5-article-toc ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.v5-article-toc li {
+  margin: 0;
+}
+
+.v5-article-toc button {
+  display: block;
+  width: 100%;
+  padding: 10px 0;
+  border: 0;
+  background: transparent;
+  color: var(--navy);
+  text-align: left;
+  font-size: 15px;
+  line-height: 1.6;
+  cursor: pointer;
+}
+
+.v5-article-toc button:hover {
+  color: #8b693d;
+}
+
+.v5-article-toc button:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.v5-toc-level-3 {
+  padding-left: 12px;
+}
+
+.v5-toc-level-4 {
+  padding-left: 24px;
+}
+
+.article-body h2,
+.article-body h3,
+.article-body h4 {
+  scroll-margin-top: 110px;
+}
+
+@media (max-width: 680px) {
+  .v5-article-toc {
+    padding: 20px;
+    margin: 28px 0;
+  }
+
+  .v5-article-toc button {
+    font-size: 14px;
+    padding: 12px 0;
+  }
+}
