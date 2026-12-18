@@ -60,10 +60,14 @@ jobs:
       - name: Validate Markdown build integrity
         run: node scripts/check-v5-markdown-build.mjs
 
+      - name: Run Markdown integration tests
+        run: node --test tests/markdown/v5-integration-check.mjs
+
       - name: Audit npm dependencies
         run: npm audit --audit-level=high
 
       - name: Upload Markdown build artifacts
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: v5-markdown-build
