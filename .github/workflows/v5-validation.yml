@@ -68,7 +68,7 @@ jobs:
 
       - name: Upload Markdown build artifacts
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: v5-markdown-build
           path: |
@@ -78,3 +78,4 @@ jobs:
             assets/vendor/katex/
             assets/vendor/highlight/
           retention-days: 7
+
