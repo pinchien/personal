@@ -1,16 +1,28 @@
 /**
  * Angel Chien V5
  * Phase 5C - Markdown Extensions
+ * Step B1-4A
  *
  * Features:
- * - YouTube URL parsing and safe embeds
+ * - YouTube URL and video ID parsing
+ * - Click-to-load YouTube embeds
  * - Figure captions
- * - Details blocks
- * - KaTeX
- * - Syntax highlighting
+ * - Nested details blocks
+ * - KaTeX integration
+ * - highlight.js integration
  *
  * Requires:
  * window.V5MarkdownVendor
+ *
+ * Security:
+ * - No raw user HTML insertion
+ * - No arbitrary iframe URLs
+ * - No location.hash changes
+ * - No MutationObserver
+ *
+ * Note:
+ * Final HTML sanitization belongs to
+ * V5MarkdownRenderer.
  */
 
 (function (global) {
@@ -18,13 +30,18 @@
 
   const VIDEO_ID_RE = /^[A-Za-z0-9_-]{11}$/;
 
-  const ALLOWED_YOUTUBE_HOSTS = new Set([
+  const MAX_YOUTUBE_INPUT = 2048;
+  const MAX_DETAILS_DEPTH = 8;
+
+  const YOUTUBE_HOSTS = new Set([
     "youtube.com",
     "www.youtube.com",
     "m.youtube.com",
     "youtu.be",
     "www.youtube-nocookie.com"
   ]);
+
+  const activeYouTubeHandlers = new WeakMap();
 
   function escapeHtml(value) {
     return String(value)
@@ -35,14 +52,28 @@
       .replace(/'/g, "&#39;");
   }
 
+  function isValidVideoId(value) {
+    return (
+      typeof value === "string" &&
+      VIDEO_ID_RE.test(value)
+    );
+  }
+
   function parseYouTubeVideoId(input) {
-    if (typeof input !== "string") return null;
+    if (typeof input !== "string") {
+      return null;
+    }
 
     const value = input.trim();
 
-    if (!value || value.length > 2048) return null;
+    if (
+      !value ||
+      value.length > MAX_YOUTUBE_INPUT
+    ) {
+      return null;
+    }
 
-    if (VIDEO_ID_RE.test(value)) {
+    if (isValidVideoId(value)) {
       return value;
     }
 
@@ -58,44 +89,54 @@
       return null;
     }
 
-    if (url.protocol !== "https:") return null;
-    if (url.username || url.password) return null;
-    if (url.port || url.hash) return null;
-
-    if (!ALLOWED_YOUTUBE_HOSTS.has(url.hostname)) {
+    if (url.protocol !== "https:") {
       return null;
     }
 
-    const path = url.pathname;
+    if (url.username || url.password) {
+      return null;
+    }
+
+    if (url.port || url.hash) {
+      return null;
+    }
+
+    if (!YOUTUBE_HOSTS.has(url.hostname)) {
+      return null;
+    }
+
+    const pathname = url.pathname;
     let videoId = null;
 
     if (url.hostname === "youtu.be") {
-      const match = path.match(
+      const match = pathname.match(
         /^\/([A-Za-z0-9_-]{11})\/?$/
       );
 
       videoId = match ? match[1] : null;
-    } else if (path === "/watch") {
+    } else if (pathname === "/watch") {
       const values = url.searchParams.getAll("v");
 
-      if (values.length !== 1) return null;
+      if (values.length !== 1) {
+        return null;
+      }
 
       videoId = values[0];
     } else {
-      const match = path.match(
+      const match = pathname.match(
         /^\/(shorts|embed|live)\/([A-Za-z0-9_-]{11})\/?$/
       );
 
       videoId = match ? match[2] : null;
     }
 
-    return videoId && VIDEO_ID_RE.test(videoId)
+    return isValidVideoId(videoId)
       ? videoId
       : null;
   }
 
   function buildYouTubeEmbedUrl(videoId) {
-    if (!VIDEO_ID_RE.test(String(videoId))) {
+    if (!isValidVideoId(videoId)) {
       return null;
     }
 
@@ -105,24 +146,54 @@
     );
   }
 
-  function renderYouTubePlaceholder(videoId) {
-    const safeId = escapeHtml(videoId);
+  function buildYouTubeWatchUrl(videoId) {
+    if (!isValidVideoId(videoId)) {
+      return null;
+    }
 
-    const watchUrl =
-      "https://www.youtube.com/watch?v=" + safeId;
+    return (
+      "https://www.youtube.com/watch?v=" +
+      videoId
+    );
+  }
+
+  function renderYouTubePlaceholder(videoId) {
+    if (!isValidVideoId(videoId)) {
+      return "";
+    }
+
+    const safeId = escapeHtml(videoId);
+    const watchUrl = escapeHtml(
+      buildYouTubeWatchUrl(videoId)
+    );
 
     return [
-      '<div class="v5-youtube" data-v5-youtube-id="' +
-        safeId + '">',
-      '<button type="button" class="v5-youtube__play">',
+      '<div class="v5-youtube"',
+      ' data-v5-youtube-id="',
+      safeId,
+      '">',
+      '<button type="button"',
+      ' class="v5-youtube__play">',
       "Load YouTube video",
       "</button>",
-      '<a href="' + watchUrl +
-        '" target="_blank" rel="noopener noreferrer">',
+      '<a href="',
+      watchUrl,
+      '" target="_blank"',
+      ' rel="noopener noreferrer">',
       "Open on YouTube",
       "</a>",
-      "</div>"
+      "</div>\n"
     ].join("");
+  }
+
+  function getLine(state, lineNumber) {
+    const start =
+      state.bMarks[lineNumber] +
+      state.tShift[lineNumber];
+
+    const end = state.eMarks[lineNumber];
+
+    return state.src.slice(start, end);
   }
 
   function installYouTubeRule(md) {
@@ -130,27 +201,41 @@
       "paragraph",
       "v5_youtube",
       function (state, startLine, endLine, silent) {
-        const position = state.bMarks[startLine] +
-          state.tShift[startLine];
+        if (startLine >= endLine) {
+          return false;
+        }
 
-        const maximum = state.eMarks[startLine];
+        if (
+          state.sCount[startLine] <
+          state.blkIndent
+        ) {
+          return false;
+        }
 
-        const line = state.src
-          .slice(position, maximum)
-          .trim();
+        const line = getLine(
+          state,
+          startLine
+        ).trim();
 
         const match = line.match(
           /^::youtube\[([^\]\r\n]+)\]$/
         );
 
-        if (!match) return false;
+        if (!match) {
+          return false;
+        }
 
         const videoId = parseYouTubeVideoId(
           match[1]
         );
 
-        if (!videoId) return false;
-        if (silent) return true;
+        if (!videoId) {
+          return false;
+        }
+
+        if (silent) {
+          return true;
+        }
 
         const token = state.push(
           "v5_youtube",
@@ -160,6 +245,11 @@
 
         token.block = true;
         token.meta = { videoId };
+
+        token.map = [
+          startLine,
+          startLine + 1
+        ];
 
         state.line = startLine + 1;
 
@@ -175,6 +265,21 @@
       };
   }
 
+  function isImageOnlyInline(token) {
+    if (
+      !token ||
+      token.type !== "inline" ||
+      !Array.isArray(token.children)
+    ) {
+      return false;
+    }
+
+    return (
+      token.children.length === 1 &&
+      token.children[0].type === "image"
+    );
+  }
+
   function installCaptionRule(md) {
     md.core.ruler.after(
       "inline",
@@ -182,101 +287,169 @@
       function (state) {
         const tokens = state.tokens;
 
-        for (let i = 0; i < tokens.length - 1; i++) {
-          const current = tokens[i];
+        let index = 0;
+
+        while (index <= tokens.length - 6) {
+          const imageOpen = tokens[index];
+          const imageInline = tokens[index + 1];
+          const imageClose = tokens[index + 2];
+
+          const captionOpen = tokens[index + 3];
+          const captionInline = tokens[index + 4];
+          const captionClose = tokens[index + 5];
+
+          const validImageParagraph =
+            imageOpen.type === "paragraph_open" &&
+            isImageOnlyInline(imageInline) &&
+            imageClose.type === "paragraph_close";
+
+          const validCaptionParagraph =
+            captionOpen.type === "paragraph_open" &&
+            captionInline.type === "inline" &&
+            captionClose.type === "paragraph_close";
 
           if (
-            current.type !== "inline" ||
-            !current.children
+            !validImageParagraph ||
+            !validCaptionParagraph
           ) {
-            continue;
-          }
-
-          const imageTokens =
-            current.children.filter(
-              token => token.type === "image"
-            );
-
-          if (
-            imageTokens.length !== 1 ||
-            current.children.length !== 1
-          ) {
-            continue;
-          }
-
-          const next = tokens[i + 1];
-
-          if (
-            !next ||
-            next.type !== "paragraph_close"
-          ) {
-            continue;
-          }
-
-          const nextOpen = tokens[i + 2];
-          const nextInline = tokens[i + 3];
-          const nextClose = tokens[i + 4];
-
-          if (
-            !nextOpen ||
-            !nextInline ||
-            !nextClose ||
-            nextOpen.type !== "paragraph_open" ||
-            nextInline.type !== "inline" ||
-            nextClose.type !== "paragraph_close"
-          ) {
+            index++;
             continue;
           }
 
           const captionMatch =
-            nextInline.content.match(
+            captionInline.content.match(
               /^:caption\[([^\]\r\n]+)\]$/
             );
 
-          if (!captionMatch) continue;
+          if (!captionMatch) {
+            index++;
+            continue;
+          }
 
-          const image = imageTokens[0];
+          const imageMap = imageOpen.map;
+          const captionMap = captionOpen.map;
 
-          const figureOpen = new state.Token(
-            "html_block",
+          if (
+            !imageMap ||
+            !captionMap ||
+            captionMap[0] - imageMap[1] > 1
+          ) {
+            index++;
+            continue;
+          }
+
+          const imageToken =
+            imageInline.children[0];
+
+          const figureToken = new state.Token(
+            "v5_figure",
             "",
             0
           );
 
-          figureOpen.content =
-            '<figure class="v5-figure">';
+          figureToken.block = true;
 
-          const figureClose = new state.Token(
-            "html_block",
-            "",
-            0
-          );
+          figureToken.meta = {
+            imageToken,
+            caption: captionMatch[1]
+          };
 
-          figureClose.content =
-            "</figure>";
-
-          const captionToken = new state.Token(
-            "html_block",
-            "",
-            0
-          );
-
-          captionToken.content =
-            '<figcaption>' +
-            escapeHtml(captionMatch[1]) +
-            "</figcaption>";
+          figureToken.map = [
+            imageMap[0],
+            captionMap[1]
+          ];
 
           tokens.splice(
-            i - 1,
+            index,
             6,
-            figureOpen,
-            current,
-            captionToken,
-            figureClose
+            figureToken
           );
+
+          index++;
         }
       }
     );
+
+    md.renderer.rules.v5_figure =
+      function (
+        tokens,
+        index,
+        options,
+        env,
+        self
+      ) {
+        const meta = tokens[index].meta;
+
+        const imageHtml = self.renderInline(
+          [meta.imageToken],
+          options,
+          env
+        );
+
+        const caption = escapeHtml(
+          meta.caption
+        );
+
+        return [
+          '<figure class="v5-figure">',
+          imageHtml,
+          "<figcaption>",
+          caption,
+          "</figcaption>",
+          "</figure>\n"
+        ].join("");
+      };
+  }
+
+  function parseDetailsOpening(line) {
+    const match = line.match(
+      /^:::details(?:[ \t]+(.+))?$/
+    );
+
+    if (!match) {
+      return null;
+    }
+
+    return {
+      summary:
+        match[1]?.trim() ||
+        "Additional information"
+    };
+  }
+
+  function findDetailsClosing(
+    state,
+    startLine,
+    endLine
+  ) {
+    let depth = 1;
+
+    for (
+      let line = startLine + 1;
+      line < endLine;
+      line++
+    ) {
+      const text = getLine(
+        state,
+        line
+      ).trim();
+
+      if (parseDetailsOpening(text)) {
+        depth++;
+
+        if (depth > MAX_DETAILS_DEPTH) {
+          return -1;
+        }
+      } else if (text === ":::") {
+        depth--;
+
+        if (depth === 0) {
+          return line;
+        }
+      }
+    }
+
+    return -1;
   }
 
   function installDetailsRule(md) {
@@ -284,73 +457,60 @@
       "fence",
       "v5_details",
       function (state, startLine, endLine, silent) {
-        const start =
-          state.bMarks[startLine] +
-          state.tShift[startLine];
-
-        const end = state.eMarks[startLine];
-
-        const line = state.src
-          .slice(start, end)
-          .trim();
-
-        const match = line.match(
-          /^:::details(?:\s+(.+))?$/
-        );
-
-        if (!match) return false;
-        if (silent) return true;
-
-        let closingLine = -1;
-
-        for (
-          let lineNumber = startLine + 1;
-          lineNumber < endLine;
-          lineNumber++
+        if (
+          state.sCount[startLine] <
+          state.blkIndent
         ) {
-          const lineStart =
-            state.bMarks[lineNumber] +
-            state.tShift[lineNumber];
-
-          const lineEnd =
-            state.eMarks[lineNumber];
-
-          const content = state.src
-            .slice(lineStart, lineEnd)
-            .trim();
-
-          if (content === ":::") {
-            closingLine = lineNumber;
-            break;
-          }
-        }
-
-        if (closingLine === -1) {
           return false;
         }
 
-        const summary =
-          match[1] || "Additional information";
-
-        const openToken = state.push(
-          "v5_details_open",
-          "",
-          1
+        const opening = parseDetailsOpening(
+          getLine(state, startLine).trim()
         );
 
-        openToken.meta = { summary };
+        if (!opening) {
+          return false;
+        }
 
-        state.md.block.tokenize(
-          state,
+        const closingLine =
+          findDetailsClosing(
+            state,
+            startLine,
+            endLine
+          );
+
+        if (closingLine < 0) {
+          return false;
+        }
+
+        if (silent) {
+          return true;
+        }
+
+        const content = state.getLines(
           startLine + 1,
-          closingLine
+          closingLine,
+          state.blkIndent,
+          false
         );
 
-        state.push(
-          "v5_details_close",
+        const token = state.push(
+          "v5_details",
           "",
-          -1
+          0
         );
+
+        token.block = true;
+
+        token.meta = {
+          summary: opening.summary,
+          content
+        };
+
+        token.map = [
+          startLine,
+          closingLine + 1
+        ];
 
         state.line = closingLine + 1;
 
@@ -358,27 +518,61 @@
       }
     );
 
-    md.renderer.rules.v5_details_open =
-      function (tokens, index) {
-        const summary = escapeHtml(
-          tokens[index].meta.summary
+    md.renderer.rules.v5_details =
+      function (
+        tokens,
+        index,
+        options,
+        env
+      ) {
+        const meta = tokens[index].meta;
+
+        const depth =
+          Number(env.__v5DetailsDepth || 0);
+
+        if (depth >= MAX_DETAILS_DEPTH) {
+          return (
+            '<p class="v5-details-error">' +
+            escapeHtml(meta.content) +
+            "</p>\n"
+          );
+        }
+
+        const nestedEnv = Object.assign(
+          {},
+          env,
+          {
+            __v5DetailsDepth: depth + 1
+          }
         );
 
-        return (
-          '<details class="v5-details">' +
-          "<summary>" +
-          summary +
-          "</summary>"
+        const contentHtml = md.render(
+          meta.content,
+          nestedEnv
         );
-      };
 
-    md.renderer.rules.v5_details_close =
-      function () {
-        return "</details>";
+        return [
+          '<details class="v5-details">',
+          "<summary>",
+          escapeHtml(meta.summary),
+          "</summary>",
+          contentHtml,
+          "</details>\n"
+        ].join("");
       };
   }
 
   function installHighlight(md, hljs) {
+    if (
+      !hljs ||
+      typeof hljs.highlight !== "function" ||
+      typeof hljs.getLanguage !== "function"
+    ) {
+      throw new Error(
+        "highlight.js is unavailable."
+      );
+    }
+
     md.options.highlight = function (
       code,
       language
@@ -407,6 +601,12 @@
   }
 
   function installMarkdownExtensions(md) {
+    if (!md || !md.block || !md.core) {
+      throw new Error(
+        "A valid markdown-it instance is required."
+      );
+    }
+
     const vendor = global.V5MarkdownVendor;
 
     if (!vendor) {
@@ -419,75 +619,148 @@
     installCaptionRule(md);
     installDetailsRule(md);
 
-    if (vendor.katex) {
+    if (typeof vendor.katex === "function") {
       md.use(vendor.katex);
+    } else {
+      throw new Error(
+        "KaTeX Markdown plugin is unavailable."
+      );
     }
 
-    if (vendor.hljs) {
-      installHighlight(md, vendor.hljs);
-    }
+    installHighlight(md, vendor.hljs);
 
     return md;
   }
 
   function initializeYouTubeEmbeds(container) {
-    if (!container) return;
+    if (
+      !container ||
+      typeof container.addEventListener !==
+        "function"
+    ) {
+      return function () {};
+    }
 
-    container.addEventListener(
-      "click",
-      function (event) {
-        const button = event.target.closest(
-          ".v5-youtube__play"
-        );
+    const previousCleanup =
+      activeYouTubeHandlers.get(container);
 
-        if (!button) return;
+    if (previousCleanup) {
+      previousCleanup();
+    }
 
-        const wrapper = button.closest(
-          ".v5-youtube"
-        );
+    function handleClick(event) {
+      const target = event.target;
 
-        if (!wrapper) return;
+      if (
+        !target ||
+        typeof target.closest !== "function"
+      ) {
+        return;
+      }
 
-        const videoId = wrapper.dataset.v5YoutubeId;
+      const button = target.closest(
+        ".v5-youtube__play"
+      );
 
-        const url = buildYouTubeEmbedUrl(
-          videoId
-        );
+      if (
+        !button ||
+        !container.contains(button)
+      ) {
+        return;
+      }
 
-        if (!url) return;
+      const wrapper = button.closest(
+        ".v5-youtube"
+      );
 
-        const iframe = document.createElement(
+      if (!wrapper) {
+        return;
+      }
+
+      const videoId =
+        wrapper.dataset.v5YoutubeId;
+
+      const embedUrl =
+        buildYouTubeEmbedUrl(videoId);
+
+      if (!embedUrl) {
+        return;
+      }
+
+      const iframe =
+        global.document.createElement(
           "iframe"
         );
 
-        iframe.src = url;
-        iframe.title = "YouTube video player";
-        iframe.loading = "lazy";
-        iframe.referrerPolicy =
-          "strict-origin-when-cross-origin";
+      iframe.src = embedUrl;
 
-        iframe.setAttribute(
-          "allow",
-          "encrypted-media; picture-in-picture; fullscreen"
-        );
+      iframe.title =
+        "YouTube video player";
 
-        iframe.setAttribute(
-          "sandbox",
-          "allow-scripts allow-same-origin allow-presentation"
-        );
+      iframe.loading = "lazy";
 
-        iframe.allowFullscreen = true;
+      iframe.referrerPolicy =
+        "strict-origin-when-cross-origin";
 
-        button.replaceWith(iframe);
-      }
+      iframe.setAttribute(
+        "allow",
+        "encrypted-media; picture-in-picture; fullscreen"
+      );
+
+      iframe.setAttribute(
+        "sandbox",
+        "allow-scripts allow-same-origin allow-presentation"
+      );
+
+      iframe.allowFullscreen = true;
+
+      button.replaceWith(iframe);
+    }
+
+    container.addEventListener(
+      "click",
+      handleClick
     );
+
+    let active = true;
+
+    function cleanup() {
+      if (!active) {
+        return;
+      }
+
+      active = false;
+
+      container.removeEventListener(
+        "click",
+        handleClick
+      );
+
+      if (
+        activeYouTubeHandlers.get(container) ===
+        cleanup
+      ) {
+        activeYouTubeHandlers.delete(
+          container
+        );
+      }
+    }
+
+    activeYouTubeHandlers.set(
+      container,
+      cleanup
+    );
+
+    return cleanup;
   }
 
-  global.V5MarkdownExtensions = Object.freeze({
-    install: installMarkdownExtensions,
-    parseYouTubeVideoId,
-    buildYouTubeEmbedUrl,
-    initializeYouTubeEmbeds
-  });
+  global.V5MarkdownExtensions =
+    Object.freeze({
+      install: installMarkdownExtensions,
+      parseYouTubeVideoId,
+      buildYouTubeEmbedUrl,
+      buildYouTubeWatchUrl,
+      initializeYouTubeEmbeds
+    });
 
 })(window);
