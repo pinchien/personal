@@ -1,6 +1,7 @@
 /**
  * Angel Chien V5
  * Phase 5C - Markdown Alerts
+ * Step B1-4B
  *
  * Supported:
  * NOTE, TIP, IMPORTANT, WARNING, CAUTION
@@ -13,8 +14,14 @@
  * [!TIP]
  * Content
  *
- * Requires markdown-it instance.
- * No DOM observer or global text replacement.
+ * Security:
+ * - No DOM MutationObserver
+ * - No raw user HTML attributes
+ * - No whole-document regex replacement
+ * - No location.hash changes
+ *
+ * Requires:
+ * markdown-it instance
  */
 
 (function (global) {
@@ -22,27 +29,27 @@
 
   const ALERT_TYPES = Object.freeze({
     NOTE: {
-      label: "Note",
+      en: "Note",
       zh: "注意",
       color: "#0969da"
     },
     TIP: {
-      label: "Tip",
+      en: "Tip",
       zh: "建議",
       color: "#1a7f37"
     },
     IMPORTANT: {
-      label: "Important",
+      en: "Important",
       zh: "重要",
       color: "#8250df"
     },
     WARNING: {
-      label: "Warning",
+      en: "Warning",
       zh: "警告",
       color: "#9a6700"
     },
     CAUTION: {
-      label: "Caution",
+      en: "Caution",
       zh: "小心",
       color: "#cf222e"
     }
@@ -61,31 +68,38 @@
   }
 
   function getAlertType(value) {
-    if (typeof value !== "string") return null;
+    if (typeof value !== "string") {
+      return null;
+    }
 
-    const match = value.trim().match(TYPE_PATTERN);
+    const match = value.trim().match(
+      TYPE_PATTERN
+    );
 
     return match
       ? match[1].toUpperCase()
       : null;
   }
 
+  function normalizeLanguage(value) {
+    return value === "zh" ? "zh" : "en";
+  }
+
   function getLabel(type, language) {
     const config = ALERT_TYPES[type];
 
-    if (!config) return "";
+    if (!config) {
+      return "";
+    }
 
-    return language === "zh"
-      ? config.zh
-      : config.label;
+    return config[normalizeLanguage(language)];
   }
 
-  function makeAlertOpen(type, language) {
+  function renderAlertOpen(type, language) {
+    const safeType = type.toLowerCase();
     const label = escapeHtml(
       getLabel(type, language)
     );
-
-    const safeType = type.toLowerCase();
 
     return [
       '<aside class="insights-md-alert ',
@@ -101,109 +115,243 @@
     ].join("");
   }
 
-  function makeAlertClose() {
-    return "</div></aside>";
+  function renderAlertClose() {
+    return "</div></aside>\n";
   }
 
-  function isWhitespaceToken(token) {
-    return (
-      token &&
-      token.type === "inline" &&
-      token.content.trim() === ""
+  function makeToken(state, type, nesting, meta) {
+    const token = new state.Token(
+      type,
+      "",
+      nesting
+    );
+
+    token.block = true;
+
+    if (meta) {
+      token.meta = meta;
+    }
+
+    return token;
+  }
+
+  function getLine(state, lineNumber) {
+    const start =
+      state.bMarks[lineNumber] +
+      state.tShift[lineNumber];
+
+    const end = state.eMarks[lineNumber];
+
+    return state.src.slice(start, end);
+  }
+
+  /**
+   * Legacy alert:
+   *
+   * [!TIP]
+   * Text
+   *
+   * Normal paragraph
+   *
+   * Ends at first blank line.
+   */
+  function installLegacyAlerts(md) {
+    md.block.ruler.before(
+      "paragraph",
+      "v5_legacy_alert",
+      function (state, startLine, endLine, silent) {
+        if (
+          state.sCount[startLine] <
+          state.blkIndent
+        ) {
+          return false;
+        }
+
+        const marker = getLine(
+          state,
+          startLine
+        ).trim();
+
+        const type = getAlertType(marker);
+
+        if (!type) {
+          return false;
+        }
+
+        let contentEnd = startLine + 1;
+
+        while (
+          contentEnd < endLine &&
+          !state.isEmpty(contentEnd)
+        ) {
+          contentEnd++;
+        }
+
+        if (contentEnd === startLine + 1) {
+          return false;
+        }
+
+        if (silent) {
+          return true;
+        }
+
+        const content = state.getLines(
+          startLine + 1,
+          contentEnd,
+          state.blkIndent,
+          false
+        );
+
+        const openToken = state.push(
+          "v5_alert_open",
+          "",
+          1
+        );
+
+        openToken.block = true;
+        openToken.meta = { type };
+
+        const inlineToken = state.push(
+          "inline",
+          "",
+          0
+        );
+
+        inlineToken.content = content.trimEnd();
+        inlineToken.children = [];
+
+        const closeToken = state.push(
+          "v5_alert_close",
+          "",
+          -1
+        );
+
+        closeToken.block = true;
+
+        state.line = contentEnd;
+
+        return true;
+      }
     );
   }
 
-  function installStandardAlerts(md, language) {
+  /**
+   * Standard GitHub-style alert:
+   *
+   * > [!TIP]
+   * > Content
+   *
+   * Preserves original Markdown tokens.
+   */
+  function installStandardAlerts(md) {
     md.core.ruler.after(
       "inline",
-      "v5_standard_alerts",
+      "v5_standard_alert",
       function (state) {
         const tokens = state.tokens;
 
-        for (let i = 0; i < tokens.length; i++) {
-          const token = tokens[i];
+        for (
+          let index = 0;
+          index < tokens.length;
+          index++
+        ) {
+          const opening = tokens[index];
 
           if (
-            !token ||
-            token.type !== "blockquote_open"
+            opening.type !== "blockquote_open"
           ) {
             continue;
           }
 
-          const paragraphOpen = tokens[i + 1];
-          const inline = tokens[i + 2];
-          const paragraphClose = tokens[i + 3];
+          const paragraphOpen =
+            tokens[index + 1];
+
+          const inline =
+            tokens[index + 2];
+
+          const paragraphClose =
+            tokens[index + 3];
 
           if (
             !paragraphOpen ||
             !inline ||
             !paragraphClose ||
-            paragraphOpen.type !== "paragraph_open" ||
+            paragraphOpen.type !==
+              "paragraph_open" ||
             inline.type !== "inline" ||
-            paragraphClose.type !== "paragraph_close"
+            paragraphClose.type !==
+              "paragraph_close"
           ) {
             continue;
           }
 
-          const lines = inline.content.split(/\r?\n/);
+          const lines = inline.content.split(
+            /\r?\n/
+          );
 
-          const type = getAlertType(lines[0]);
+          const type = getAlertType(
+            lines[0]
+          );
 
-          if (!type) continue;
+          if (!type) {
+            continue;
+          }
 
-          const remaining = lines.slice(1).join("\n");
+          const remainingLines =
+            lines.slice(1);
 
-          if (remaining.trim()) {
-            inline.content = remaining;
+          const remainingContent =
+            remainingLines.join("\n");
+
+          if (remainingContent.trim()) {
+            inline.content = remainingContent;
+
             inline.children = [];
 
             state.md.inline.parse(
-              remaining,
+              remainingContent,
               state.md,
               state.env,
               inline.children
             );
           } else {
-            tokens.splice(i + 1, 3);
+            tokens.splice(
+              index + 1,
+              3
+            );
           }
 
-          const opening = new state.Token(
-            "html_block",
-            "",
-            0
-          );
+          opening.type =
+            "v5_alert_open";
 
-          opening.content = makeAlertOpen(
-            type,
-            language
-          );
-
-          tokens[i] = opening;
+          opening.meta = { type };
 
           let depth = 1;
 
-          for (let j = i + 1; j < tokens.length; j++) {
+          for (
+            let cursor = index + 1;
+            cursor < tokens.length;
+            cursor++
+          ) {
+            const token = tokens[cursor];
+
             if (
-              tokens[j].type === "blockquote_open"
+              token.type ===
+              "blockquote_open"
             ) {
               depth++;
             }
 
             if (
-              tokens[j].type === "blockquote_close"
+              token.type ===
+              "blockquote_close"
             ) {
               depth--;
 
               if (depth === 0) {
-                const closing = new state.Token(
-                  "html_block",
-                  "",
-                  0
-                );
+                token.type =
+                  "v5_alert_close";
 
-                closing.content = makeAlertClose();
-
-                tokens[j] = closing;
                 break;
               }
             }
@@ -213,105 +361,55 @@
     );
   }
 
-  function installLegacyAlerts(md, language) {
-    md.block.ruler.before(
-      "paragraph",
-      "v5_legacy_alerts",
-      function (state, startLine, endLine, silent) {
-        const start =
-          state.bMarks[startLine] +
-          state.tShift[startLine];
+  function installMarkdownAlerts(
+    md,
+    options = {}
+  ) {
+    if (
+      !md ||
+      !md.block ||
+      !md.core
+    ) {
+      throw new Error(
+        "A valid markdown-it instance is required."
+      );
+    }
 
-        const end = state.eMarks[startLine];
-
-        const marker = state.src
-          .slice(start, end)
-          .trim();
-
-        const type = getAlertType(marker);
-
-        if (!type) return false;
-
-        let closingLine = startLine + 1;
-
-        while (closingLine < endLine) {
-          if (state.isEmpty(closingLine)) {
-            break;
-          }
-
-          closingLine++;
-        }
-
-        if (closingLine === startLine + 1) {
-          return false;
-        }
-
-        if (silent) return true;
-
-        const opening = state.push(
-          "v5_alert_open",
-          "",
-          1
-        );
-
-        opening.meta = { type };
-
-        state.md.block.tokenize(
-          state,
-          startLine + 1,
-          closingLine
-        );
-
-        state.push(
-          "v5_alert_close",
-          "",
-          -1
-        );
-
-        state.line = closingLine;
-
-        return true;
-      }
+    const language = normalizeLanguage(
+      options.language
     );
+
+    installLegacyAlerts(md);
+    installStandardAlerts(md);
 
     md.renderer.rules.v5_alert_open =
       function (tokens, index) {
-        return makeAlertOpen(
-          tokens[index].meta.type,
+        const type =
+          tokens[index].meta?.type;
+
+        if (!ALERT_TYPES[type]) {
+          return "";
+        }
+
+        return renderAlertOpen(
+          type,
           language
         );
       };
 
     md.renderer.rules.v5_alert_close =
       function () {
-        return makeAlertClose();
+        return renderAlertClose();
       };
-  }
-
-  function installMarkdownAlerts(
-    md,
-    options = {}
-  ) {
-    if (!md || !md.block || !md.core) {
-      throw new Error(
-        "A valid markdown-it instance is required."
-      );
-    }
-
-    const language =
-      options.language === "zh"
-        ? "zh"
-        : "en";
-
-    installLegacyAlerts(md, language);
-    installStandardAlerts(md, language);
 
     return md;
   }
 
-  global.V5MarkdownAlerts = Object.freeze({
-    install: installMarkdownAlerts,
-    types: ALERT_TYPES
-  });
+  global.V5MarkdownAlerts =
+    Object.freeze({
+      install: installMarkdownAlerts,
+      types: ALERT_TYPES,
+      getAlertType
+    });
 
 })(window);
