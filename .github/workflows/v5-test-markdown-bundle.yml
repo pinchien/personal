@@ -1,0 +1,51 @@
+name: V5 Test Markdown Bundle
+
+on:
+  push:
+    branches:
+      - feature/v5-insights-premium
+    paths:
+      - ".github/workflows/v5-test-markdown-bundle.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  test-bundle:
+    name: Test Markdown Bundle
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: "24"
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci --ignore-scripts
+
+      - name: Build Markdown bundle
+        run: npm run build:markdown
+
+      - name: Verify bundle files
+        run: |
+          test -s assets/vendor/v5-markdown-vendor.js
+          test -s assets/vendor/v5-markdown-vendor.sha256
+
+      - name: Verify SHA-256
+        run: |
+          cd assets/vendor
+          sha256sum -c v5-markdown-vendor.sha256
+
+      - name: Upload bundle artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: v5-markdown-bundle
+          path: |
+            assets/vendor/v5-markdown-vendor.js
+            assets/vendor/v5-markdown-vendor.sha256
+          retention-days: 7
