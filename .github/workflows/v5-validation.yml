@@ -19,7 +19,7 @@ permissions:
 
 jobs:
   validate:
-    name: Validate JavaScript
+    name: Validate V5 and Markdown Build
     runs-on: ubuntu-latest
 
     steps:
@@ -31,8 +31,11 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v5
         with:
-          node-version: '24'
-          package-manager-cache: false
+          node-version: "24"
+          cache: npm
+
+      - name: Install locked dependencies
+        run: npm ci --ignore-scripts
 
       - name: Check JavaScript syntax
         run: bash scripts/v5-check-js.sh
@@ -48,3 +51,26 @@ jobs:
       - name: Validate Insights sorting and dates
         run: python3 scripts/v5-check-insights.py
 
+      - name: Build Markdown vendor bundle
+        run: npm run build:markdown
+
+      - name: Build KaTeX and highlight assets
+        run: node scripts/build-v5-markdown-assets.mjs
+
+      - name: Validate Markdown build integrity
+        run: node scripts/check-v5-markdown-build.mjs
+
+      - name: Audit npm dependencies
+        run: npm audit --audit-level=high
+
+      - name: Upload Markdown build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: v5-markdown-build
+          path: |
+            assets/vendor/v5-markdown-vendor.js
+            assets/vendor/v5-markdown-vendor.sha256
+            assets/vendor/v5-markdown-assets.sha256
+            assets/vendor/katex/
+            assets/vendor/highlight/
+          retention-days: 7
