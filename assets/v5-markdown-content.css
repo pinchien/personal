@@ -1,0 +1,359 @@
+/**
+ * Angel Chien V5
+ * Phase 5C - Advanced Markdown Content
+ * Version: 1.4
+ *
+ * Scoped to .article-body.
+ * Preserves existing Insights and V5 premium styles.
+ */
+
+.article-body {
+  --md-text: #243247;
+  --md-muted: #64748b;
+  --md-border: #e2e8f0;
+  --md-surface: #f8fafc;
+  --md-link: #1769aa;
+
+  color: var(--md-text);
+  line-height: 1.8;
+  overflow-wrap: break-word;
+}
+
+.article-body > * {
+  margin-block: 0 1.25rem;
+}
+
+.article-body h2,
+.article-body h3,
+.article-body h4,
+.article-body h5,
+.article-body h6 {
+  line-height: 1.35;
+  scroll-margin-top: 6rem;
+}
+
+.article-body h2 {
+  margin-top: 2.5rem;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+}
+
+.article-body h3 {
+  margin-top: 2rem;
+  font-size: clamp(1.25rem, 2.5vw, 1.6rem);
+}
+
+.article-body h4 {
+  font-size: 1.2rem;
+}
+
+.article-body p,
+.article-body li {
+  line-height: 1.8;
+}
+
+.article-body ul,
+.article-body ol {
+  padding-inline-start: 1.6rem;
+}
+
+.article-body li + li {
+  margin-top: 0.35rem;
+}
+
+.article-body a {
+  color: var(--md-link);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.article-body a:focus-visible,
+.article-body button:focus-visible,
+.article-body summary:focus-visible {
+  outline: 3px solid #2563eb;
+  outline-offset: 3px;
+}
+
+.article-body blockquote {
+  margin-inline: 0;
+  padding: 0.5rem 1.25rem;
+  border-inline-start: 4px solid #94a3b8;
+  background: var(--md-surface);
+  border-radius: 0 0.5rem 0.5rem 0;
+}
+
+.article-body hr {
+  border: 0;
+  border-top: 1px solid var(--md-border);
+  margin-block: 2rem;
+}
+
+/* Tables */
+
+.article-body table {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.article-body th,
+.article-body td {
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--md-border);
+  text-align: start;
+  min-width: 6rem;
+}
+
+.article-body th {
+  background: var(--md-surface);
+  font-weight: 700;
+}
+
+/* Images and captions */
+
+.article-body img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border-radius: 0.75rem;
+}
+
+.article-body .v5-figure {
+  margin: 2rem 0;
+  text-align: center;
+}
+
+.article-body .v5-figure img {
+  margin-inline: auto;
+}
+
+.article-body .v5-figure figcaption {
+  margin-top: 0.75rem;
+  color: var(--md-muted);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+/* Code */
+
+.article-body :not(pre) > code {
+  padding: 0.15rem 0.4rem;
+  background: var(--md-surface);
+  border: 1px solid var(--md-border);
+  border-radius: 0.3rem;
+  font-size: 0.9em;
+}
+
+.article-body pre {
+  max-width: 100%;
+  overflow-x: auto;
+  padding: 1.25rem;
+  border-radius: 0.75rem;
+  background: #f6f8fa;
+  border: 1px solid var(--md-border);
+  line-height: 1.6;
+}
+
+.article-body pre code {
+  display: block;
+  min-width: max-content;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  font-size: 0.88rem;
+  tab-size: 2;
+}
+
+/* Alerts */
+
+.article-body .insights-md-alert {
+  --alert-color: #0969da;
+
+  margin: 1.5rem 0;
+  padding: 1rem 1.25rem;
+  border-inline-start: 4px solid var(--alert-color);
+  border-radius: 0.5rem;
+  background: var(--md-surface);
+}
+
+.article-body .insights-md-alert--note {
+  --alert-color: #0969da;
+}
+
+.article-body .insights-md-alert--tip {
+  --alert-color: #1a7f37;
+}
+
+.article-body .insights-md-alert--important {
+  --alert-color: #8250df;
+}
+
+.article-body .insights-md-alert--warning {
+  --alert-color: #9a6700;
+}
+
+.article-body .insights-md-alert--caution {
+  --alert-color: #cf222e;
+}
+
+.article-body .insights-md-alert__title {
+  color: var(--alert-color);
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.article-body .insights-md-alert__body > :last-child {
+  margin-bottom: 0;
+}
+
+/* Details */
+
+.article-body .v5-details {
+  margin: 1.5rem 0;
+  border: 1px solid var(--md-border);
+  border-radius: 0.75rem;
+  background: var(--md-surface);
+  overflow: hidden;
+}
+
+.article-body .v5-details summary {
+  cursor: pointer;
+  padding: 1rem 1.25rem;
+  font-weight: 700;
+}
+
+.article-body .v5-details[open] summary {
+  border-bottom: 1px solid var(--md-border);
+}
+
+.article-body .v5-details > :not(summary) {
+  margin-inline: 1.25rem;
+}
+
+.article-body .v5-details > :last-child {
+  margin-bottom: 1.25rem;
+}
+
+/* YouTube */
+
+.article-body .v5-youtube {
+  margin: 2rem 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1.5rem;
+  border: 1px solid var(--md-border);
+  border-radius: 0.75rem;
+  background: var(--md-surface);
+}
+
+.article-body .v5-youtube__play {
+  border: 0;
+  border-radius: 999px;
+  padding: 0.75rem 1.5rem;
+  background: #1769aa;
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.article-body .v5-youtube iframe {
+  width: 100%;
+  max-width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-radius: 0.5rem;
+}
+
+/* KaTeX */
+
+.article-body .katex-display {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-block: 0.5rem;
+}
+
+.article-body .katex {
+  overflow-wrap: normal;
+}
+
+/* Footnotes */
+
+.article-body .footnotes,
+.article-body .v5-footnotes {
+  margin-top: 3rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--md-border);
+  color: var(--md-muted);
+  font-size: 0.9rem;
+}
+
+.article-body [data-v5-footnote-target] {
+  cursor: pointer;
+  color: var(--md-link);
+  text-decoration: underline;
+}
+
+.article-body [tabindex="-1"]:focus {
+  outline: 2px solid #2563eb;
+  outline-offset: 4px;
+}
+
+/* Mobile */
+
+@media (max-width: 640px) {
+  .article-body {
+    line-height: 1.7;
+  }
+
+  .article-body pre {
+    padding: 1rem;
+    border-radius: 0.5rem;
+  }
+
+  .article-body .insights-md-alert {
+    padding: 0.85rem 1rem;
+  }
+
+  .article-body .v5-youtube {
+    padding: 1rem;
+  }
+
+  .article-body th,
+  .article-body td {
+    padding: 0.6rem 0.75rem;
+  }
+}
+
+/* Dark mode */
+
+@media (prefers-color-scheme: dark) {
+  .article-body {
+    --md-text: #e2e8f0;
+    --md-muted: #94a3b8;
+    --md-border: #334155;
+    --md-surface: #1e293b;
+    --md-link: #93c5fd;
+  }
+
+  .article-body pre {
+    background: #0f172a;
+  }
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .article-body *,
+  .article-body *::before,
+  .article-body *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

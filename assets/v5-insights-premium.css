@@ -1,0 +1,404 @@
+/*
+ * Angel Chien V5
+ * Phase 5A - Insights Premium Reading Experience
+ *
+ * Preserve Insights V3 functionality.
+ * Do not modify Markdown parsing or routing.
+ */
+
+/* Premium reading layout */
+.article {
+  max-width: 790px;
+  margin: 0 auto 96px;
+}
+
+/* Article heading */
+.article h1 {
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  margin-bottom: 24px;
+}
+
+/* Lead paragraph */
+.article .lead {
+  font-size: 20px;
+  line-height: 1.8;
+  margin-bottom: 32px;
+}
+
+/* Article body */
+.article-body {
+  margin-top: 36px;
+}
+
+/* Section headings */
+.article-body h2 {
+  margin-top: 48px;
+  margin-bottom: 18px;
+  line-height: 1.35;
+}
+
+/* Paragraph rhythm */
+.article-body p {
+  margin: 0 0 24px;
+  font-size: 17px;
+  line-height: 1.95;
+}
+
+/* Lists */
+.article-body ul,
+.article-body ol {
+  margin: 0 0 28px;
+  padding-left: 26px;
+}
+
+.article-body li {
+  margin-bottom: 10px;
+  line-height: 1.85;
+}
+
+/* Quotes */
+.article-body blockquote {
+  margin: 32px 0;
+  padding: 18px 24px;
+  border-left: 3px solid var(--gold);
+  background: #f1ece4;
+  color: #4d5965;
+}
+
+/* Inline code */
+.article-body :not(pre) > code {
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: #ece8e1;
+  font-size: 0.9em;
+}
+
+/* Responsive reading */
+@media (max-width: 680px) {
+  .article {
+    margin-bottom: 72px;
+  }
+
+  .article h1 {
+    letter-spacing: -0.01em;
+  }
+
+  .article .lead {
+    font-size: 18px;
+  }
+
+  .article-body h2 {
+    margin-top: 38px;
+  }
+
+  .article-body p {
+    font-size: 16px;
+    line-height: 1.9;
+  }
+}
+
+/* =========================================
+   V5 Phase 5A - Featured Insights
+   ========================================= */
+
+.v5-featured {
+  margin: 12px 0 64px;
+}
+
+.v5-featured > .eyebrow {
+  margin-bottom: 20px;
+}
+
+.v5-featured-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.v5-featured-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 28px;
+  background: #fffefa;
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--gold);
+  transition: transform 250ms ease,
+              box-shadow 250ms ease;
+}
+
+.v5-featured-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 32px rgba(16, 28, 44, 0.08);
+}
+
+.v5-featured-card h2 {
+  font-size: 25px;
+  line-height: 1.35;
+  margin: 22px 0 12px;
+}
+
+.v5-featured-card p {
+  color: #626a74;
+  font-size: 15px;
+  line-height: 1.8;
+  margin-bottom: 24px;
+}
+
+.v5-featured-link {
+  margin-top: auto;
+  color: #8b693d;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.v5-featured-card:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 4px;
+}
+
+@media (max-width: 900px) {
+  .v5-featured-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 680px) {
+  .v5-featured {
+    margin-bottom: 48px;
+  }
+
+  .v5-featured-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .v5-featured-card {
+    padding: 22px;
+  }
+
+  .v5-featured-card h2 {
+    font-size: 23px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .v5-featured-card {
+    transition: none;
+  }
+
+  .v5-featured-card:hover {
+    transform: none;
+  }
+}
+
+/* =========================================
+   V5 Phase 5A - Reading Progress
+   ========================================= */
+
+.v5-reading-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: transparent;
+  z-index: 1000;
+  pointer-events: none;
+}
+
+.v5-reading-progress-fill {
+  width: 0;
+  height: 100%;
+  background: var(--gold);
+  transition: width 100ms linear;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .v5-reading-progress-fill {
+    transition: none;
+  }
+}
+
+/* =========================================
+   V5 Phase 5B - Article Table of Contents
+   ========================================= */
+
+.v5-article-toc {
+  margin: 36px 0;
+  padding: 28px;
+  background: #fffefa;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--gold);
+}
+
+.v5-toc-title {
+  margin-bottom: 18px;
+  color: #8b693d;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.v5-article-toc ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.v5-article-toc li {
+  margin: 0;
+}
+
+.v5-article-toc button {
+  display: block;
+  width: 100%;
+  padding: 10px 0;
+  border: 0;
+  background: transparent;
+  color: var(--navy);
+  text-align: left;
+  font-size: 15px;
+  line-height: 1.6;
+  cursor: pointer;
+}
+
+.v5-article-toc button:hover {
+  color: #8b693d;
+}
+
+.v5-article-toc button:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.v5-toc-level-3 {
+  padding-left: 12px;
+}
+
+.v5-toc-level-4 {
+  padding-left: 24px;
+}
+
+.article-body h2,
+.article-body h3,
+.article-body h4 {
+  scroll-margin-top: 110px;
+}
+
+@media (max-width: 680px) {
+  .v5-article-toc {
+    padding: 20px;
+    margin: 28px 0;
+  }
+
+  .v5-article-toc button {
+    font-size: 14px;
+    padding: 12px 0;
+  }
+}
+
+/* =========================================
+   V5 Phase 5B - Back to Top
+   ========================================= */
+
+.v5-back-to-top {
+  position: fixed;
+  right: 28px;
+  bottom: 28px;
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  background: var(--navy);
+  color: #fff;
+  font-size: 22px;
+  cursor: pointer;
+  z-index: 900;
+  box-shadow: 0 8px 24px rgba(16, 28, 44, 0.15);
+  transition: transform 200ms ease,
+              box-shadow 200ms ease;
+}
+
+.v5-back-to-top:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(16, 28, 44, 0.22);
+}
+
+.v5-back-to-top:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 4px;
+}
+
+@media (max-width: 680px) {
+  .v5-back-to-top {
+    right: 16px;
+    bottom: 16px;
+    width: 44px;
+    height: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .v5-back-to-top {
+    transition: none;
+  }
+
+  .v5-back-to-top:hover {
+    transform: none;
+  }
+}
+
+/* =========================================
+   V5 Phase 5B - Article Sharing
+   ========================================= */
+
+.article .share {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin: 36px 0;
+}
+
+.article .share button {
+  min-height: 44px;
+  padding: 10px 20px;
+  border: 1px solid var(--navy);
+  background: transparent;
+  color: var(--navy);
+  font-size: 14px;
+  font-weight: 600;
+  transition: background 200ms ease,
+              color 200ms ease;
+}
+
+.article .share button:hover {
+  background: var(--navy);
+  color: #fff;
+}
+
+.article .share button:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+
+@media (max-width: 680px) {
+  .article .share {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .article .share button {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .article .share button {
+    transition: none;
+  }
+}

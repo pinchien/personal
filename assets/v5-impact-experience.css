@@ -124,3 +124,9 @@
     width: var(--impact-progress, 0%);
   }
 }
+
+  .v5-article-toc button {
+    font-size: 14px;
+    padding: 12px 0;
+  }
+}
