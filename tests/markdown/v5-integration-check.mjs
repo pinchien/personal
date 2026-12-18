@@ -41,7 +41,7 @@ async function createEnvironment() {
     "</body></html>",
     {
       url: "https://pinchien.github.io/personal/insights/#/transformation/1001",
-      runScripts: "outside-only",
+      runScripts: "dangerously",
       pretendToBeVisual: true
     }
   );
@@ -63,7 +63,11 @@ async function createEnvironment() {
       "utf8"
     );
 
-    window.eval(code);
+    const script = window.document.createElement("script");
+
+    script.textContent = code;
+  
+    window.document.body.appendChild(script);
   }
 
   assert.ok(
