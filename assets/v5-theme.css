@@ -1,3 +1,130 @@
+/* V5 Phase 6: loaded AFTER existing styles on main and Insights. */
+html[data-theme] body {background:var(--theme-bg);color:var(--theme-text)}
+html[data-theme] header {background:var(--theme-header);border-color:var(--theme-border)}
+html[data-theme] .soft {background:var(--theme-soft)}
+html[data-theme] .dark {background:var(--theme-deep);color:var(--theme-deep-text)}
+html[data-theme] .card,html[data-theme] .aside,html[data-theme] .contactform,
+html[data-theme] .topic,html[data-theme] .row,html[data-theme] .v5-featured-card,
+html[data-theme] .v5-article-toc,html[data-theme] .error {
+ background:var(--theme-surface);color:var(--theme-text);border-color:var(--theme-border)
+}
+html[data-theme] .time-detail,html[data-theme] .v5-career-detail,
+html[data-theme] .v5-global-panel {background:var(--theme-surface);color:var(--theme-text);border-color:var(--theme-border)}
+html[data-theme] .time,html[data-theme] .time.active,
+html[data-theme] .v5-career-tabs .time[aria-selected="true"] {color:var(--theme-text)}
+html[data-theme] .time.active,html[data-theme] .v5-career-tabs .time[aria-selected="true"] {background:var(--theme-surface)}
+html[data-theme] .v5-career-job h3,html[data-theme] .v5-global-panel h3,
+html[data-theme] .v5-global-company-detail h4 {color:var(--theme-text)}
+html[data-theme] .v5-global-company,html[data-theme] .v5-global-region,
+html[data-theme] .tabs button,html[data-theme] .nav button,
+html[data-theme] .contactform input,html[data-theme] .contactform textarea {
+ background:var(--theme-surface);color:var(--theme-text);border-color:var(--theme-border)
+}
+html[data-theme] .v5-global-region[aria-pressed="true"],html[data-theme] .tabs button.active {background:var(--theme-deep);color:var(--theme-deep-text)}
+html[data-theme] .v5-global-company-detail,html[data-theme] .v5-global-panel p,
+html[data-theme] .v5-career-job p,html[data-theme] .job p,
+html[data-theme] .aside p,html[data-theme] .aside li,
+html[data-theme] .card p,html[data-theme] .topic p,
+html[data-theme] .row p,html[data-theme] .v5-featured-card p,
+html[data-theme] .hero p,html[data-theme] .muted,
+html[data-theme] .article .lead,html[data-theme] .meta,
+html[data-theme] .contact p,html[data-theme] .impact .scope {color:var(--theme-muted)}
+html[data-theme] .article .share button {border-color:var(--theme-border);color:var(--theme-text);background:transparent}
+html[data-theme] .article .share button:hover {background:var(--theme-deep);color:var(--theme-deep-text)}
+html[data-theme] .v5-article-toc button,html[data-theme] .brand span {color:var(--theme-text)}
+html[data-theme] .pill {background:var(--theme-chip);color:var(--theme-text)}
+html[data-theme] .notice,html[data-theme] .article-body blockquote {background:var(--theme-quote);color:var(--theme-text)}
+html[data-theme] .v5-back-to-top {background:var(--theme-deep);color:var(--theme-deep-text)}
+html[data-theme] .article-body {
+ --md-text:var(--theme-text);--md-muted:var(--theme-muted);
+ --md-border:var(--theme-border);--md-surface:var(--theme-soft);
+ --md-link:var(--theme-link);color:var(--md-text)
+}
+html[data-theme] .article-body pre {background:var(--theme-code-bg);color:var(--theme-text)}
+html[data-theme] .article-body :not(pre)>code {background:var(--theme-soft);color:var(--theme-text);border-color:var(--theme-border)}
+html[data-theme] .article-body .insights-md-alert {background:var(--theme-soft)}
+html[data-theme="dark"] .article-body .insights-md-alert--note {--alert-color:#93c5fd}
+html[data-theme="dark"] .article-body .insights-md-alert--tip {--alert-color:#86efac}
+html[data-theme="dark"] .article-body .insights-md-alert--important {--alert-color:#c4b5fd}
+html[data-theme="dark"] .article-body .insights-md-alert--warning {--alert-color:#fcd34d}
+html[data-theme="dark"] .article-body .insights-md-alert--caution {--alert-color:#fca5a5}
+html[data-theme] .article-body .v5-youtube__play {background:var(--theme-link);color:var(--theme-bg)}
+html[data-theme] a:focus-visible,html[data-theme] button:focus-visible,
+html[data-theme] input:focus-visible,html[data-theme] textarea:focus-visible,
+html[data-theme] .article-body a:focus-visible {outline:3px solid var(--theme-focus);outline-offset:3px}
+/* Highlight.js: neutral safe baseline, preserving syntax styles where available. */
+html[data-theme] .article-body pre code.hljs {background:transparent;color:var(--theme-text)}
+html[data-theme="dark"] .article-body .hljs-comment {color:#aebaca}
+html[data-theme="dark"] .article-body .hljs-keyword {color:#c4b5fd}
+html[data-theme="dark"] .article-body .hljs-string {color:#86efac}
+html[data-theme="dark"] .article-body .hljs-number {color:#fcd34d}
+html[data-theme="light"] .article-body .hljs-comment {color:#526275}
+/* Header controls, scoped and responsive. */
+.v5-theme-picker {position:relative;display:inline-flex;align-items:center;margin-inline:8px;z-index:30}
+.v5-theme-trigger {border:1px solid var(--theme-border);background:var(--theme-surface);color:var(--theme-text);padding:7px 11px;min-height:40px;border-radius:6px}
+.v5-theme-options {position:absolute;top:calc(100% + 6px);right:0;min-width:150px;padding:6px;background:var(--theme-surface);border:1px solid var(--theme-border);border-radius:8px;box-shadow:0 8px 25px #0004;z-index:31}
+.v5-theme-options[hidden] {display:none!important}
+.v5-theme-option {display:block;width:100%;padding:9px 12px;text-align:left;border:0;background:transparent;color:var(--theme-text);border-radius:4px}
+.v5-theme-option[aria-pressed="true"] {background:var(--theme-soft);font-weight:700}
+.v5-theme-option:hover {background:var(--theme-soft)}
+@media(max-width:680px){.v5-theme-picker{margin-inline:4px}.v5-theme-trigger{padding:7px;min-width:40px}}
+@media(prefers-reduced-motion:reduce){.v5-theme-picker *{transition:none!important}}
+
+/* Phase 6 revised: dark text and surface coverage for both site shells. */
+html[data-theme="dark"] .eyebrow,html[data-theme="dark"] .job small,
+html[data-theme="dark"] .v5-career-job small,html[data-theme="dark"] .metric b,
+html[data-theme="dark"] .v5-featured-link,html[data-theme="dark"] .v5-toc-title,
+html[data-theme="dark"] .related a,html[data-theme="dark"] .back,
+html[data-theme="dark"] .topic .bottom,html[data-theme="dark"] .row .meta {
+ color:#f0c98c;
+}
+html[data-theme="dark"] .metric span,html[data-theme="dark"] .pillar p,
+html[data-theme="dark"] .contact p,html[data-theme="dark"] .article .lead,
+html[data-theme="dark"] .v5-global-note {color:var(--theme-muted)}
+html[data-theme="dark"] .v5-career-tabs .time,
+html[data-theme="dark"] .v5-global-panel .v5-global-company,
+html[data-theme="dark"] .v5-global-panel .v5-global-company-detail,
+html[data-theme="dark"] .v5-global-panel .v5-global-company-detail p {color:var(--theme-text)}
+html[data-theme="dark"] .btn.outline {color:var(--theme-text);border-color:var(--theme-accent)}
+html[data-theme="dark"] .nav .brand,html[data-theme="dark"] .nav .links button,
+html[data-theme="dark"] .nav .lang,html[data-theme="dark"] .nav .mobile {color:var(--theme-text)}
+html[data-theme="dark"] .v5-global-region[aria-pressed="true"] {border-color:var(--theme-accent)}
+html[data-theme="dark"] .v5-global-company[aria-expanded="true"] {border-color:var(--theme-accent)}
+html[data-theme] .article-body a {color:var(--theme-link)}
+html[data-theme] .article-body pre,html[data-theme] .article-body pre code,
+html[data-theme] .article-body .hljs {background:var(--theme-code-bg);color:var(--theme-text)}
+html[data-theme] .article-body .hljs-comment {color:var(--theme-muted)}
+html[data-theme="light"] .article-body .hljs-keyword {color:#6f42c1}
+html[data-theme="light"] .article-body .hljs-string {color:#116329}
+html[data-theme="light"] .article-body .hljs-number {color:#8a4d00}
+html[data-theme="dark"] .article-body .hljs-title,
+html[data-theme="dark"] .article-body .hljs-function {color:#93c5fd}
+html[data-theme="dark"] .article-body .hljs-attr,
+html[data-theme="dark"] .article-body .hljs-attribute {color:#fcd34d}
+html[data-theme] .article-body .v5-details,
+html[data-theme] .article-body .v5-youtube {background:var(--theme-soft);border-color:var(--theme-border)}
+html[data-theme] .article-body th {background:var(--theme-soft)}
+html[data-theme] .article-body th,html[data-theme] .article-body td {border-color:var(--theme-border)}
+html[data-theme] .article-body .insights-md-alert__body {color:var(--theme-text)}
+html[data-theme] .article-body .katex {color:inherit}
+/* Do not let broad nav button rules override the picker. */
+html[data-theme] .v5-theme-picker .v5-theme-trigger,
+html[data-theme] .v5-theme-picker .v5-theme-option {color:var(--theme-text);background:var(--theme-surface);border-color:var(--theme-border)}
+html[data-theme] .v5-theme-picker .v5-theme-option[aria-pressed="true"],
+html[data-theme] .v5-theme-picker .v5-theme-option:hover {background:var(--theme-soft)}
+.v5-theme-options {max-width:min(240px,calc(100vw - 24px))}
+.v5-theme-option {min-height:44px}
+@media(max-width:680px){
+ header .nav {min-width:0;gap:6px}
+ header .nav > div {display:flex;align-items:center;gap:4px;min-width:0}
+ .v5-theme-picker {flex:0 0 auto;margin-inline:2px}
+ .v5-theme-trigger {min-width:40px;min-height:40px;padding:6px}
+ header .brand {min-width:0}
+ header .brand span {overflow:hidden;text-overflow:ellipsis}
+}
+@media(max-width:360px){header .brand span {display:none}}
+
+
 /* =========================================
    V5 Phase 6
    Dark Mode Contrast Fix
