@@ -1,0 +1,17 @@
+/* Angel Chien V5 Phase 6: resolved theme tokens */
+:root, :root[data-theme="light"] {
+  color-scheme: light;
+  --theme-bg:#f7f6f2;--theme-surface:#fffefa;--theme-text:#101c2c;
+  --theme-muted:#606975;--theme-border:#e1ddd4;--theme-accent:#c6a77a;
+  --theme-focus:#9a6b2f;--theme-link:#1769aa;--theme-soft:#efede7;
+  --theme-header:#f7f6f2f5;--theme-code-bg:#f6f8fa;--theme-quote:#f1ece4;
+  --theme-deep:#101c2c;--theme-deep-text:#ffffff;--theme-chip:#f1e8dc;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --theme-bg:#101c2c;--theme-surface:#192a3d;--theme-text:#f7f6f2;
+  --theme-muted:#c3cbd3;--theme-border:#405164;--theme-accent:#c6a77a;
+  --theme-focus:#f3d59d;--theme-link:#93c5fd;--theme-soft:#142337;
+  --theme-header:#101c2cf2;--theme-code-bg:#0f172a;--theme-quote:#213448;
+  --theme-deep:#0a1420;--theme-deep-text:#ffffff;--theme-chip:#34465a;
+}
