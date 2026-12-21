@@ -1,150 +1,103 @@
 /* =========================================
    V5 Phase 6
    Dark Mode Contrast Fix
-   Career Timeline + Global Collaboration
+   Timeline + Global Collaboration
    ========================================= */
 
-/* =========================================
-   1. Career Timeline
-   ========================================= */
-
-/* Timeline 階段按鈕 */
+/* Career Timeline: stage buttons */
 html[data-theme="dark"] #app .v5-career-tabs .time,
-html[data-theme="dark"] #app .v5-career-tabs .time strong,
-html[data-theme="dark"] #app .v5-career-tabs .time small {
+html[data-theme="dark"] #app .v5-career-tabs .time small,
+html[data-theme="dark"] #app .v5-career-tabs .time strong {
   color: #f7f6f2;
 }
 
-/* 目前選取的階段 */
+/* Career Timeline: selected stage */
 html[data-theme="dark"] #app .v5-career-tabs .time.active,
 html[data-theme="dark"] #app .v5-career-tabs .time[aria-selected="true"] {
   background: #24384d;
-  color: #f7f6f2;
   border-top-color: #c6a77a;
+  color: #f7f6f2;
 }
 
-/* 詳細資訊面板 */
+/* Career Timeline: detail panel */
 html[data-theme="dark"] #app .v5-career-detail,
 html[data-theme="dark"] #app .time-detail {
   background: #192a3d;
   color: #f7f6f2;
 }
 
-/* 階段說明 */
-html[data-theme="dark"] #app .v5-career-summary {
-  color: #f7f6f2;
-}
-
-/* 工作職稱 */
+html[data-theme="dark"] #app .v5-career-summary,
 html[data-theme="dark"] #app .v5-career-job h3 {
   color: #f7f6f2;
 }
 
-/* 工作說明 */
 html[data-theme="dark"] #app .v5-career-job p {
   color: #c3cbd3;
 }
 
-/* 任職年份 */
 html[data-theme="dark"] #app .v5-career-job small {
   color: #f0c98c;
 }
 
-/* =========================================
-   2. Global Collaboration
-   ========================================= */
-
-/* 右側資訊面板 */
+/* Global Map: information panel */
 html[data-theme="dark"] #app .v5-global-panel {
   background: #192a3d;
   color: #f7f6f2;
   border-color: #405164;
 }
 
-/* 國家名稱 */
-html[data-theme="dark"] #app .v5-global-panel h3 {
+html[data-theme="dark"] #app .v5-global-panel h3,
+html[data-theme="dark"] #app .v5-global-company-detail h4 {
   color: #f7f6f2;
 }
 
-/* 公司數量與說明 */
-html[data-theme="dark"] #app .v5-global-panel p {
+html[data-theme="dark"] #app .v5-global-panel p,
+html[data-theme="dark"] #app .v5-global-note {
   color: #c3cbd3;
 }
 
-/* 公司按鈕 */
+/* Global Map: company buttons */
 html[data-theme="dark"] #app .v5-global-company {
   background: #24384d;
   color: #f7f6f2;
-  border: 1px solid #405164;
+  border-color: #405164;
 }
 
-/* 公司按鈕 Hover */
-html[data-theme="dark"] #app .v5-global-company:hover {
-  background: #304960;
-  border-color: #c6a77a;
-}
-
-/* 展開中的公司 */
+html[data-theme="dark"] #app .v5-global-company:hover,
 html[data-theme="dark"] #app .v5-global-company[aria-expanded="true"] {
   background: #304960;
+  color: #f7f6f2;
   border-color: #c6a77a;
 }
 
-/* 公司詳細資訊 */
+/* Global Map: expanded details */
 html[data-theme="dark"] #app .v5-global-company-detail {
   background: #192a3d;
   color: #c3cbd3;
   border-left-color: #c6a77a;
 }
 
-/* 職務名稱 */
-html[data-theme="dark"] #app .v5-global-company-detail h4 {
-  color: #f7f6f2;
-}
-
-/* 任職期間 */
 html[data-theme="dark"] #app .v5-global-company-detail small {
   color: #f0c98c;
 }
 
-/* 地圖下方說明 */
-html[data-theme="dark"] #app .v5-global-note {
-  color: #c3cbd3;
-}
-
-/* 手機版地區按鈕 */
+/* Global Map: mobile region buttons */
 html[data-theme="dark"] #app .v5-global-region {
   background: #24384d;
   color: #f7f6f2;
   border-color: #405164;
 }
 
-/* 選取的地區 */
 html[data-theme="dark"] #app .v5-global-region[aria-pressed="true"] {
   background: #304960;
   color: #f7f6f2;
   border-color: #c6a77a;
 }
 
-/* =========================================
-   3. Keyboard Accessibility
-   ========================================= */
-
+/* Keyboard focus */
 html[data-theme="dark"] #app .v5-career-tabs .time:focus-visible,
 html[data-theme="dark"] #app .v5-global-company:focus-visible,
 html[data-theme="dark"] #app .v5-global-region:focus-visible {
   outline: 3px solid #f0c98c;
   outline-offset: 3px;
-}
-
-/* =========================================
-   4. Reduced Motion
-   ========================================= */
-
-@media (prefers-reduced-motion: reduce) {
-  #app .v5-global-company,
-  #app .v5-global-region,
-  #app .v5-career-tabs .time {
-    transition: none;
-  }
 }
