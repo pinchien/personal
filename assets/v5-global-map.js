@@ -34,6 +34,8 @@
     if(mounted.has(host)) return;
     mounted.add(host);
     const dictionary=regionNames(), entries=getEntries();
+    // Taipei is a city marker, not a claimed CV collaboration location.
+    if(dictionary.TPE && !entries.some(([code])=>code==='TPE')) entries.push(['TPE',[]]);
     const shell=el('div','v5-global'), left=el('div'), mobile=el('div','v5-global-regions');
     const map=el('div','v5-global-map');
     const img=el('img');img.src='assets/world-map.svg';img.alt=text('World map with collaboration markers','標示跨國合作地區的世界地圖');
@@ -50,7 +52,9 @@
       if(!selected) {panel.append(el('p','',text('No collaboration locations listed.','目前沒有合作地區資料。')));return;}
       const companies=entries.find(([code])=>code===selected)?.[1] || [];
       const title=dictionary[selected][language()];
-      panel.append(el('h3','',title),el('p','',text(`${companies.length} company / experience group(s)`,`${companies.length} 個公司／經歷群組`)));
+      panel.append(el('h3','',title));
+      if(dictionary[selected].markerOnly){panel.append(el('p','',text('Taipei location marker. No CV collaboration has been assigned to this city.','台北位置標記，目前未將任何職涯合作經歷指定至此城市。')));return;}
+      panel.append(el('p','',text(`${companies.length} company / experience group(s)`,`${companies.length} 個公司／經歷群組`)));
       companies.forEach((company,index)=>{
         const button=el('button','v5-global-company',company.name);
         button.type='button';button.setAttribute('aria-expanded',String(expanded===index));
@@ -81,10 +85,12 @@
     entries.forEach(([code])=>{
       const region=dictionary[code],label=region[language()];
       const pin=el('button','v5-global-pin');pin.type='button';pin.title=label;pin.setAttribute('aria-label',label);
+      if(region.markerOnly)pin.classList.add('v5-global-city-pin');
       pin.style.left=`${(region.lon+180)/360*100}%`;
       pin.style.top=`${(90-region.lat)/180*100}%`;
       pin.addEventListener('click',()=>choose(code));map.append(pin);
-      const listButton=el('button','v5-global-region',label);listButton.type='button';
+      const listButton=el('button','v5-global-region',label);
+      if(region.markerOnly)listButton.classList.add('v5-global-city-region');listButton.type='button';
       listButton.addEventListener('click',()=>choose(code));mobile.append(listButton);
       controls.set(code,[pin,listButton]);
     });
