@@ -34,8 +34,6 @@
     if(mounted.has(host)) return;
     mounted.add(host);
     const dictionary=regionNames(), entries=getEntries();
-    // Taipei is a city marker, not a claimed CV collaboration location.
-    if(dictionary.TPE && !entries.some(([code])=>code==='TPE')) entries.push(['TPE',[]]);
     const shell=el('div','v5-global'), left=el('div'), mobile=el('div','v5-global-regions');
     const map=el('div','v5-global-map');
     const img=el('img');img.src='assets/world-map.svg';img.alt=text('World map with collaboration markers','標示跨國合作地區的世界地圖');
@@ -53,7 +51,6 @@
       const companies=entries.find(([code])=>code===selected)?.[1] || [];
       const title=dictionary[selected][language()];
       panel.append(el('h3','',title));
-      if(dictionary[selected].markerOnly){panel.append(el('p','',text('Taipei location marker. No CV collaboration has been assigned to this city.','台北位置標記，目前未將任何職涯合作經歷指定至此城市。')));return;}
       panel.append(el('p','',text(`${companies.length} company / experience group(s)`,`${companies.length} 個公司／經歷群組`)));
       companies.forEach((company,index)=>{
         const button=el('button','v5-global-company',company.name);
