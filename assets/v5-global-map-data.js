@@ -9,5 +9,6 @@ window.V5GlobalRegions = Object.freeze({
  SG:{en:'Singapore',zh:'新加坡',lon:103.8,lat:1.35,type:'country'},
  HK:{en:'Hong Kong',zh:'香港',lon:114.2,lat:22.3,type:'region'},
  KR:{en:'South Korea',zh:'韓國',lon:127.8,lat:36.4,type:'country'},
- PH:{en:'Philippines',zh:'菲律賓',lon:122.9,lat:12.9,type:'country'}
+ PH:{en:'Philippines',zh:'菲律賓',lon:122.9,lat:12.9,type:'country'},
+ TPE:{en:'Taipei',zh:'台北',lon:121.5654,lat:25.0330,type:'city',markerOnly:true}
 });
