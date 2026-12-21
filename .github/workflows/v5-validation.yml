@@ -8,6 +8,7 @@ on:
       - feature/v5-phase2
       - feature/v5-insights-premium
       - feature/v5-phase3-career-timeline
+      - feature/v5-phase6-theme
 
   pull_request:
     branches:
