@@ -28,3 +28,7 @@
  #app .v5-global-pin {width:32px;height:32px}
  #app .v5-global-regions {display:flex}
 }
+
+/* Taipei city marker is visually distinct from collaboration locations */
+#app .v5-global-city-pin{background:#69c4c3;border-color:#fff;border-radius:4px;z-index:3}
+#app .v5-global-city-region{border-style:dashed;border-color:#388d91}
