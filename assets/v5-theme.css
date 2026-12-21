@@ -101,3 +101,45 @@ html[data-theme="dark"] #app .v5-global-region:focus-visible {
   outline: 3px solid #f0c98c;
   outline-offset: 3px;
 }
+
+/* =========================================
+   V5 Phase 6
+   Homepage Dark Mode Background Fix
+   ========================================= */
+
+/* 首頁主要背景 */
+html[data-theme="dark"] body,
+html[data-theme="dark"] #app {
+  background-color: #101c2c;
+  color: #f7f6f2;
+}
+
+/* 原本淺灰色的區塊 */
+html[data-theme="dark"] #app .section.soft,
+html[data-theme="dark"] #app section.soft {
+  background-color: #142337;
+  color: #f7f6f2;
+}
+
+/* 原本白色背景的區塊 */
+html[data-theme="dark"] #app .section.wrap,
+html[data-theme="dark"] #app section.section.wrap {
+  background-color: #101c2c;
+  color: #f7f6f2;
+}
+
+/* 確保區塊標題清楚 */
+html[data-theme="dark"] #app .section h2 {
+  color: #f7f6f2;
+}
+
+/* Timeline 未選取階段 */
+html[data-theme="dark"] #app .v5-career-tabs .time:not(.active) {
+  background-color: transparent;
+  color: #f7f6f2;
+}
+
+/* 地圖下方說明 */
+html[data-theme="dark"] #app .v5-global-note {
+  color: #c3cbd3;
+}
