@@ -1,0 +1,18 @@
+/* Angel Chien V5 Phase 3 - scoped timeline styles */
+#app .v5-career-tabs { gap: 12px; }
+#app .v5-career-tabs .time { min-width:0; transition:background-color var(--v5-duration-fast,200ms),border-color var(--v5-duration-fast,200ms); }
+#app .v5-career-tabs .time[aria-selected="true"] { background:#fff; border-top-color:var(--v5-gold,#c6a77a); }
+#app .v5-career-tabs .time:focus-visible { outline:3px solid var(--v5-gold,#c6a77a); outline-offset:3px; }
+#app .v5-career-detail { margin-top:18px; }
+#app .v5-career-summary { margin:0 0 20px; line-height:1.8; }
+#app .v5-career-jobs { display:grid; gap:18px; }
+#app .v5-career-job { border-left:2px solid var(--v5-gold,#c6a77a); padding:0 0 0 18px; }
+#app .v5-career-job small { color:#96703d; }
+#app .v5-career-job h3 { font:20px 'Playfair Display','Noto Sans TC',serif; margin:5px 0; color:var(--v5-navy,#101c2c); }
+#app .v5-career-job p { margin:0; color:#606975; }
+@media(max-width:680px) {
+ #app .v5-career-tabs { grid-template-columns:1fr; }
+ #app .v5-career-tabs .time { border-top:0; border-left:2px solid #d4cfc5; }
+ #app .v5-career-tabs .time[aria-selected="true"] { border-left-color:var(--v5-gold,#c6a77a); }
+}
+@media(prefers-reduced-motion:reduce) { #app .v5-career-tabs .time { transition:none; } }
