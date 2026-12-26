@@ -343,7 +343,7 @@ def build_manifest(mode):
         for path in paths
     ]
 
-       validate_duplicates(
+    validate_duplicates(
         all_articles
     )
 
@@ -424,7 +424,6 @@ def build_manifest(mode):
     print(
         f"Manifest: {output.relative_to(ROOT)}"
     )
-
 
 def main():
     args = parse_arguments()
