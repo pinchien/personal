@@ -34,3 +34,31 @@ html[data-theme="dark"] #main button {
 html[data-theme="dark"] #main button:hover {
   background-color: #344861;
 }
+
+/* Phase 7 Knowledge Graph legend */
+
+.kg-explorer .kg-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  margin: 16px 0;
+}
+
+.kg-explorer .kg-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.kg-explorer .kg-legend span i {
+  display: inline-block;
+  flex: 0 0 14px;
+  width: 14px;
+  height: 14px;
+  min-width: 14px;
+  min-height: 14px;
+  border-radius: 50%;
+  vertical-align: middle;
+}
