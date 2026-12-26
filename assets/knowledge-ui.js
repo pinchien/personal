@@ -56,7 +56,19 @@ async function mount(main,kind,lang){
    const rows=await window.V5KnowledgeService.search(state.query,lang);if(signal.aborted||id!==drawId)return;
    status.textContent=rows.length+' results';result.innerHTML=rows.map(r=>`<article class="kg-card"><h2><a href="${r.url}">${esc(r.title)}</a></h2><p>${esc(r.summary)}</p><small>${esc(r.chunks[0]?.heading_path.join(' / ')||r.topic)}</small></article>`).join('')||'<p>No matching published Insights.</p>';return;
   }
-  const nodes=d.nodes.filter(n=>n.type!=='Chunk'||state.expanded.includes(n.id.split(':chunk:')[0]));
+  const expandedArticles = new Set(state.expanded);
+
+const nodes = d.nodes.filter(node => {
+  if (node.type !== "Chunk") {
+    return true;
+  }
+
+  const articleId =
+    node.source?.article_id ??
+    node.id.split(":chunk:")[0];
+
+  return expandedArticles.has(articleId);
+});
   const rows=nodes.filter(n=>!state.query||n.label.toLowerCase().includes(state.query.toLowerCase())).slice(0,120);
   const selected=state.selected;
   const list=`<ul class="kg-nodes">${rows.map((n,i)=>`<li><button type="button" data-index="${i}">${esc(n.type)}: ${esc(n.label)}</button></li>`).join('')}</ul>`;
