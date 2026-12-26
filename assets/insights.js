@@ -755,20 +755,45 @@
       "← 返回個人網站"
     );
 
-    cleanupArticle();
+        cleanupArticle();
+
+    window.V5KnowledgeUI?.destroy();
 
     const currentRoute = route();
 
     try {
-      if (currentRoute.id) {
+      if (
+        !currentRoute.id &&
+        (
+          currentRoute.topic === "knowledge" ||
+          currentRoute.topic === "knowledge-graph"
+        )
+      ) {
+        if (!window.V5KnowledgeUI) {
+          throw new Error(
+            "Knowledge UI is not available"
+          );
+        }
+
+        window.V5KnowledgeUI.mount(
+          main,
+          currentRoute.topic === "knowledge"
+            ? "assistant"
+            : "graph",
+          language
+        );
+
+      } else if (currentRoute.id) {
         articlePage(
           currentRoute.topic,
           currentRoute.id
         );
+
       } else if (currentRoute.topic) {
         listPage(
           currentRoute.topic
         );
+
       } else {
         topicsPage();
       }
