@@ -9,6 +9,7 @@ on:
       - feature/v5-insights-premium
       - feature/v5-phase3-career-timeline
       - feature/v5-phase6-theme
+      - phase7
 
   pull_request:
     branches:
@@ -65,6 +66,31 @@ jobs:
       - name: Run Markdown integration tests
         run: node --test tests/markdown/v5-integration-check.mjs
 
+        # Phase 7 Knowledge validation
+      - name: Build Phase 7 Knowledge data
+        if: github.ref_name == 'phase7'
+        run: python3 scripts/build_knowledge.py
+
+      - name: Validate Phase 7 Knowledge data
+        if: github.ref_name == 'phase7'
+        run: python3 scripts/validate_knowledge.py
+
+      - name: Stage Phase 7 public site
+        if: github.ref_name == 'phase7'
+        run: python3 scripts/stage_public.py
+
+      - name: Run Phase 7 regression tests
+        if: github.ref_name == 'phase7'
+        run: python3 -m unittest discover -s tests -p 'test_phase7.py' -v
+
+      - name: Verify Phase 7 public artifact safety
+        if: github.ref_name == 'phase7'
+        run: |
+          test ! -d _phase7_public/content
+          test ! -d _phase7_public/tests
+          test ! -d _phase7_public/scripts
+          test -f _phase7_public/data/knowledge/manifest.json
+      
       - name: Audit npm dependencies
         run: npm audit --audit-level=high
 
