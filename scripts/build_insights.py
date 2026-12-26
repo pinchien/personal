@@ -347,11 +347,20 @@ def build_manifest(mode):
         all_articles
     )
 
-    if mode == "public":
+        if mode == "public":
+        today = dt.datetime.now(
+            dt.timezone.utc
+        ).date()
+
         articles = [
             article
             for article in all_articles
-            if article["status"] == "published"
+            if (
+                article["status"] == "published"
+                and dt.date.fromisoformat(
+                    article["published_at"]
+                ) <= today
+            )
         ]
 
         output = PUBLIC_OUTPUT
