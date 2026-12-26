@@ -1,0 +1,77 @@
+{
+  "concepts": [
+    {
+      "id": "ai-strategy",
+      "label": "AI Strategy",
+      "label_zh": "AI 策略",
+      "aliases": [
+        "人工智慧策略",
+        "AI roadmap"
+      ],
+      "articles": []
+    },
+    {
+      "id": "digital-transformation",
+      "label": "Digital Transformation",
+      "label_zh": "數位轉型",
+      "aliases": [
+        "數位化轉型"
+      ],
+      "articles": []
+    },
+    {
+      "id": "technology-leadership",
+      "label": "Technology Leadership",
+      "label_zh": "科技領導",
+      "aliases": [
+        "技術領導"
+      ],
+      "articles": []
+    },
+    {
+      "id": "technology-delivery",
+      "label": "Technology Delivery",
+      "label_zh": "科技交付",
+      "aliases": [
+        "技術交付"
+      ],
+      "articles": []
+    },
+    {
+      "id": "knowledge-management",
+      "label": "Knowledge Management",
+      "label_zh": "知識管理",
+      "aliases": [
+        "知識圖譜"
+      ],
+      "articles": []
+    },
+    {
+      "id": "ai-governance",
+      "label": "AI Governance",
+      "label_zh": "AI 治理",
+      "aliases": [
+        "人工智慧治理"
+      ],
+      "articles": []
+    },
+    {
+      "id": "project-governance",
+      "label": "Project Governance",
+      "label_zh": "專案治理",
+      "aliases": [
+        "專案管理治理"
+      ],
+      "articles": []
+    },
+    {
+      "id": "continuous-improvement",
+      "label": "Continuous Improvement",
+      "label_zh": "持續改善",
+      "aliases": [
+        "流程改善"
+      ],
+      "articles": []
+    }
+  ]
+}
