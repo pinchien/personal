@@ -756,12 +756,29 @@
     );
 
     cleanupArticle();
-
+    window.V5KnowledgeUI?.destroy();
+    
     const currentRoute = route();
 
     try {
-      if (currentRoute.id) {
-        articlePage(
+      if (
+          !currentRoute.id &&
+          (
+              currentRoute.topic === "knowledge" ||
+              currentRoute.topic === "knowledge-graph"
+          )
+      ) {
+          window.V5KnowledgeUI.mount(
+              main,
+              currentRoute.topic === "knowledge"
+                  ? "assistant"
+                  : "graph",
+              language
+          );
+      
+          return;
+      
+      } else if (currentRoute.id) {
           currentRoute.topic,
           currentRoute.id
         );
