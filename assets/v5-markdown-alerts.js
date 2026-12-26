@@ -259,8 +259,12 @@
         state.line = closeLine + 1;
 
         return true;
+        },
+      {
+        alt: ["paragraph", "reference", "blockquote", "list"]
       }
     );
+    
   }
 
   /**
@@ -327,7 +331,7 @@
         );
 
         openToken.block = true;
-        opening.meta = {
+        openToken.meta = {
           type,
           source: "legacy"
         };
@@ -340,6 +344,13 @@
 
         inlineToken.content = content.trimEnd();
         inlineToken.children = [];
+        
+        state.md.inline.parse(
+          inlineToken.content,
+          state.md,
+          state.env,
+          inlineToken.children
+        );
 
         const closeToken = state.push(
           "v5_alert_close",
