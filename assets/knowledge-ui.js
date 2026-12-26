@@ -9,6 +9,47 @@ async function mount(main,kind,lang){
  main.innerHTML=`<section class="kg-explorer"><a href="#/">← Insights</a><h1>${kind==='assistant'?tr(lang,'Knowledge Assistant','知識探索助手'):tr(lang,'Knowledge Graph Explorer','知識圖譜探索')}</h1><p>${tr(lang,'Published Insights search, not a generative AI answer.','已發布 Insights 搜尋，非生成式 AI 回答。')}</p><div class="kg-controls"><label>${tr(lang,'Search','搜尋')} <input id="kg-query" type="search"></label><button id="kg-go" type="button">${tr(lang,'Search','搜尋')}</button><a href="${kind==='assistant'?'#/knowledge-graph':'#/knowledge'}">${kind==='assistant'?'Graph Explorer':'Knowledge Assistant'}</a>${kind==='graph'?'<button id="kg-toggle" type="button">Graph / List</button><button id="kg-reset" type="button" aria-label="Reset graph">↻ Reset</button>':''}</div><p id="kg-status" role="status" aria-live="polite"></p><div id="kg-results"></div></section>`;
  const result=main.querySelector('#kg-results'),status=main.querySelector('#kg-status'),input=main.querySelector('#kg-query');input.value=state.query;
  let drawId=0;
+ async function showDetails(node, panel, id) {
+  if (!node || !panel) return;
+
+  panel.innerHTML = `
+    <h2>${esc(node.label)}</h2>
+    <p>${esc(node.type)}</p>
+  `;
+
+  if (node.type === 'Article') {
+    const related =
+      await window.V5KnowledgeService.related(
+        node.id,
+        lang
+      );
+
+    if (signal.aborted || id !== drawId) {
+      return;
+    }
+
+    panel.innerHTML += `
+      <p><a href="${node.url}">Read article</a></p>
+    `;
+
+    panel.innerHTML += related.map(r => `
+      <p>
+        <a href="${r.url}">${esc(r.title)}</a>
+        · ${esc(r.reason)}
+      </p>
+    `).join('');
+  }
+
+  if (node.type === 'Chunk' && node.source) {
+    panel.innerHTML += `
+      <p>
+        Source lines
+        ${node.source.line_start}–
+        ${node.source.line_end}
+      </p>
+    `;
+  }
+}
  async function draw(){const id=++drawId;try{
   const d=await window.V5KnowledgeService.load();if(signal.aborted||id!==drawId)return;
   if(kind==='assistant'){
@@ -33,17 +74,49 @@ async function mount(main,kind,lang){
    for(const n of visible){const pos=positions.get(n.id),circle=document.createElementNS(ns,'circle');for(const [k,v] of Object.entries({cx:pos.x,cy:pos.y,r:n.id===selected?10:6,fill:n.type==='Article'?'#ae8858':'#417d9a'}))circle.setAttribute(k,v);const title=document.createElementNS(ns,'title');title.textContent=n.label;circle.append(title);svg.append(circle)}
   }
   status.textContent=rows.length+' visible nodes';
-  result.querySelectorAll('[data-index]').forEach(b=>b.addEventListener('click',async()=>{
-   const node=rows[Number(b.dataset.index)];if(!node)return;state.selected=node.id;
-   const panel=result.querySelector('#kg-details');panel.innerHTML=`<h2>${esc(node.label)}</h2><p>${esc(node.type)}</p>`;
-   if(node.type==='Article'){
-    if(!state.expanded.includes(node.id))state.expanded.push(node.id);
-    const related=await window.V5KnowledgeService.related(node.id,lang);if(signal.aborted||id!==drawId)return;
-    panel.innerHTML+=`<a href="${node.url}">Read article</a>`+related.map(r=>`<p><a href="${r.url}">${esc(r.title)}</a> · ${esc(r.reason)}</p>`).join('');
-   }
-   if(node.type==='Chunk'&&node.source){panel.innerHTML+=`<p>Source lines ${node.source.line_start}–${node.source.line_end}</p>`}
-   status.textContent='Selected '+node.label;
-  },{signal}));
+  const selectedNode = rows.find(
+  node => node.id === state.selected
+);
+
+if (selectedNode) {
+  const panel = result.querySelector('#kg-details');
+
+  await showDetails(selectedNode, panel, id);
+
+  if (signal.aborted || id !== drawId) {
+    return;
+  }
+}
+  result.querySelectorAll('[data-index]').forEach(button => {
+  button.addEventListener('click', async () => {
+    const node = rows[Number(button.dataset.index)];
+
+    if (!node) return;
+
+    state.selected = node.id;
+
+    if (node.type === 'Article') {
+      const index = state.expanded.indexOf(node.id);
+
+      if (index >= 0) {
+        state.expanded.splice(index, 1);
+      } else {
+        state.expanded.push(node.id);
+      }
+
+      await draw();
+      return;
+    }
+
+    const panel = result.querySelector('#kg-details');
+
+    await showDetails(node, panel, id);
+
+    if (!signal.aborted && id === drawId) {
+      status.textContent = 'Selected ' + node.label;
+    }
+  }, { signal });
+});
  }catch(e){if(!signal.aborted&&id===drawId){status.textContent=tr(lang,'Knowledge data unavailable.','知識資料無法載入。');result.textContent=e.message}}}
  main.querySelector('#kg-go').addEventListener('click',()=>{state.query=input.value.trim();draw()},{signal});
  input.addEventListener('keydown',e=>{if(e.key==='Enter'){state.query=input.value.trim();draw()}},{signal});
