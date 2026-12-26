@@ -38,7 +38,9 @@
         const visible = rows.slice(0,45);
         const isGraph = state.view === 'graph';
         const list = `<ul class="kg-nodes">${rows.map(n => `<li><button type="button" data-node-id="${esc(n.id)}" aria-expanded="${n.type === 'Article' ? expanded.has(n.id) : 'false'}">${esc(n.type)}: ${esc(n.label)}</button></li>`).join('')}</ul>`;
-        result.innerHTML = (isGraph ? `<div class="kg-legend">${Object.entries(colors).map(([type,color]) => `<span><i style="background:${color}"></i>${esc(type)}</span>`).join('')}</div><div class="kg-graph"><svg id="kg-svg" viewBox="0 0 850 480" role="group" aria-label="${tr(lang,'Interactive knowledge relationships','互動式知識關聯圖')}"></svg></div><details class="kg-list-collapsible"><summary>${tr(lang,'Show Node List','顯示節點清單')} (${rows.length})</summary>${list}</details>` : list) + '<section id="kg-details"></section>';
+        result.innerHTML = (isGraph ? `<div class="kg-legend">${Object.entries(colors).map(([type,color]) => `<span><span class="kg-legend-dot"
+      style="background-color:${color}"
+      aria-hidden="true"></span>${esc(type)}</span>`).join('')}</div><div class="kg-graph"><svg id="kg-svg" viewBox="0 0 850 480" role="group" aria-label="${tr(lang,'Interactive knowledge relationships','互動式知識關聯圖')}"></svg></div><details class="kg-list-collapsible"><summary>${tr(lang,'Show Node List','顯示節點清單')} (${rows.length})</summary>${list}</details>` : list) + '<section id="kg-details"></section>';
         const panel = result.querySelector('#kg-details');
 
         async function details(node) {
