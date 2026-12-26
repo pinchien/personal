@@ -343,24 +343,15 @@ def build_manifest(mode):
         for path in paths
     ]
 
-        validate_duplicates(
+    validate_duplicates(
         all_articles
     )
 
     if mode == "public":
-        today = dt.datetime.now(
-            dt.timezone.utc
-        ).date()
-
         articles = [
             article
             for article in all_articles
-            if (
-                article["status"] == "published"
-                and dt.date.fromisoformat(
-                    article["published_at"]
-                ) <= today
-            )
+            if article["status"] == "published"
         ]
 
         output = PUBLIC_OUTPUT
