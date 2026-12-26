@@ -1,0 +1,14 @@
+/* Phase 7 graph additions. Append to the existing knowledge-ui.css if it has other rules. */
+.kg-legend { display:flex; flex-wrap:wrap; gap:.7rem 1.2rem; margin:1rem 0; color:inherit; }
+.kg-legend span { display:inline-flex; align-items:center; gap:.4rem; }
+.kg-legend i { display:inline-block; width:.85rem; height:.85rem; border-radius:50%; }
+.kg-graph { overflow:hidden; border:1px solid var(--line,#d7d7d7); border-radius:10px; }
+.kg-graph svg { width:100%; min-height:340px; display:block; color:inherit; touch-action:none; }
+.kg-svg-node { cursor:pointer; outline:none; }
+.kg-svg-node:hover circle, .kg-svg-node:focus circle { stroke:#f59e0b; stroke-width:4; }
+.kg-svg-label { font: 13px system-ui,sans-serif; fill:currentColor; paint-order:stroke; stroke:var(--kg-label-halo,#f7f6f2); stroke-width:3px; stroke-linejoin:round; pointer-events:none; }
+html[data-theme="dark"] .kg-svg-label { fill:#f5f5f5; stroke:#101c2c; }
+.kg-list-collapsible { margin:1rem 0; }
+.kg-list-collapsible summary { cursor:pointer; padding:.6rem; border:1px solid var(--line,#d7d7d7); border-radius:6px; }
+.kg-nodes button { cursor:pointer; }
+@media(max-width:680px){ .kg-svg-label { font-size:12px; } .kg-graph svg { min-height:280px; } }
