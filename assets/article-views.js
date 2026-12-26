@@ -58,7 +58,19 @@
       if (span.textContent !== value) span.textContent = value;
     }
   }
-  function update() { countArticleOpen(); updateList(); }
+  function update() {
+    const isKnowledgeRoute =
+        /^#\/(knowledge|knowledge-graph)(?:\/|$)/
+            .test(location.hash);
+
+    if (isKnowledgeRoute) {
+        lastRoute = null;
+        return;
+    }
+
+    countArticleOpen();
+    updateList();
+}
   // DOM changes from the existing Insights app, including asynchronous manifest load.
   new MutationObserver(update).observe(main, { childList: true, subtree: true });
   window.addEventListener('hashchange', () => queueMicrotask(update));
