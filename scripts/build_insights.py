@@ -343,11 +343,11 @@ def build_manifest(mode):
         for path in paths
     ]
 
-    validate_duplicates(
+       validate_duplicates(
         all_articles
     )
 
-        if mode == "public":
+    if mode == "public":
         today = dt.datetime.now(
             dt.timezone.utc
         ).date()
