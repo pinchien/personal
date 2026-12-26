@@ -35,111 +35,105 @@ html[data-theme="dark"] #main button:hover {
   background-color: #344861;
 }
 
-/* Phase 7 Knowledge Graph legend */
+/* =========================================
+   Phase 7 Knowledge Graph
+   Legend + Dark Mode Contrast
+   ========================================= */
+
+/* Graph legend layout */
 
 .kg-explorer .kg-legend {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 12px 20px;
+  gap: 12px 24px;
   margin: 16px 0;
+  padding: 8px 0;
 }
 
-.kg-explorer .kg-legend span {
+.kg-explorer .kg-legend > span {
   display: inline-flex;
   align-items: center;
   gap: 8px;
   white-space: nowrap;
 }
 
-.kg-explorer .kg-legend span i {
+.kg-explorer .kg-legend .kg-legend-dot {
   display: inline-block;
-  flex: 0 0 14px;
+  box-sizing: border-box;
   width: 14px;
   height: 14px;
   min-width: 14px;
   min-height: 14px;
+  flex: 0 0 14px;
   border-radius: 50%;
-  vertical-align: middle;
+  border: 1px solid rgba(128, 128, 128, 0.4);
 }
 
-/* Phase 7 Knowledge Graph - Dark Mode Fix */
+/* Light Mode */
 
-/* Knowledge Graph 整體文字 */
-html[data-theme="dark"] .kg-explorer {
-  color: #f1f5f9;
+html:not([data-theme="dark"]) .kg-explorer {
+  color: #263238;
 }
 
-/* 五種節點圖例 */
-html[data-theme="dark"] .kg-explorer .kg-legend,
-html[data-theme="dark"] .kg-explorer .kg-legend span {
-  color: #f1f5f9;
-}
-
-/* SVG 節點名稱 */
-html[data-theme="dark"] .kg-explorer .kg-svg-label {
-  fill: #f1f5f9 !important;
-  stroke: #101c2c;
+html:not([data-theme="dark"]) .kg-explorer .kg-svg-label {
+  fill: #263238;
+  stroke: #f7f6f2;
   stroke-width: 3px;
   paint-order: stroke;
 }
 
-/* 下方節點清單 */
-html[data-theme="dark"] .kg-explorer .kg-list-collapsible,
-html[data-theme="dark"] .kg-explorer .kg-list-collapsible summary {
-  color: #f1f5f9;
+/* Dark Mode: all Knowledge UI text */
+
+html[data-theme="dark"] .kg-explorer {
+  color: #f1f5f9 !important;
 }
 
-/* 節點詳細資訊 */
+html[data-theme="dark"] .kg-explorer .kg-legend,
+html[data-theme="dark"] .kg-explorer .kg-legend > span,
+html[data-theme="dark"] .kg-explorer .kg-list-collapsible,
+html[data-theme="dark"] .kg-explorer .kg-list-collapsible summary,
 html[data-theme="dark"] .kg-explorer #kg-details,
 html[data-theme="dark"] .kg-explorer #kg-details h2,
 html[data-theme="dark"] .kg-explorer #kg-details p,
 html[data-theme="dark"] .kg-explorer #kg-details a {
-  color: #f1f5f9;
+  color: #f1f5f9 !important;
 }
 
-/* 展開後的 List 按鈕 */
-html[data-theme="dark"] .kg-explorer .kg-nodes button {
+/* Dark Mode: SVG node labels */
+
+html[data-theme="dark"] .kg-explorer .kg-svg-label {
+  fill: #f1f5f9 !important;
+  stroke: #101c2c !important;
+  stroke-width: 3px;
+  paint-order: stroke;
+}
+
+/* Dark Mode: input and buttons */
+
+html[data-theme="dark"] .kg-explorer input {
   background: #1e293b;
+  color: #ffffff;
+  border: 1px solid #94a3b8;
+}
+
+html[data-theme="dark"] .kg-explorer button {
+  background: #263548;
   color: #f1f5f9;
   border: 1px solid #64748b;
 }
 
-/* Phase 7 - Knowledge Graph Legend Fix */
+/* Dark Mode: expanded node list */
 
-.kg-explorer .kg-legend {
-  display: flex !important;
-  flex-wrap: wrap !important;
-  align-items: center !important;
-  gap: 12px 24px !important;
-  margin: 16px 0 !important;
-  padding: 8px 0 !important;
+html[data-theme="dark"] .kg-explorer .kg-nodes button {
+  background: #1e293b;
+  color: #f1f5f9;
 }
 
-.kg-explorer .kg-legend > span {
-  display: inline-flex !important;
-  align-items: center !important;
-  gap: 8px !important;
-  width: auto !important;
-  min-width: max-content;
-  color: inherit;
-}
+/* Responsive */
 
-.kg-explorer .kg-legend > span > i {
-  display: inline-block !important;
-  width: 14px !important;
-  height: 14px !important;
-  min-width: 14px !important;
-  min-height: 14px !important;
-  flex: 0 0 14px !important;
-  border-radius: 50% !important;
-  opacity: 1 !important;
-  visibility: visible !important;
-}
-
-/* Dark Mode */
-
-html[data-theme="dark"] .kg-explorer .kg-legend,
-html[data-theme="dark"] .kg-explorer .kg-legend > span {
-  color: #f1f5f9 !important;
+@media (max-width: 680px) {
+  .kg-explorer .kg-legend {
+    gap: 10px 16px;
+  }
 }
