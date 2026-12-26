@@ -503,6 +503,7 @@
       options.language
     );
 
+    installContainerAlerts(md);
     installLegacyAlerts(md);
     installStandardAlerts(md);
 
