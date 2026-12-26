@@ -95,16 +95,23 @@
     return config[normalizeLanguage(language)];
   }
 
-  function renderAlertOpen(type, language) {
+  function renderAlertOpen(type, language, source = "legacy") {
     const safeType = type.toLowerCase();
+    const safeSource =
+      source === "blockquote"
+        ? "blockquote"
+        : "legacy";
+  
     const label = escapeHtml(
       getLabel(type, language)
     );
-
+  
     return [
       '<aside class="insights-md-alert ',
       'insights-md-alert--',
       safeType,
+      ' insights-md-alert--source-',
+      safeSource,
       '" data-alert-type="',
       safeType,
       '" role="note">',
@@ -209,7 +216,10 @@
         );
 
         openToken.block = true;
-        openToken.meta = { type };
+        opening.meta = {
+          type,
+          source: "legacy"
+        };
 
         const inlineToken = state.push(
           "inline",
@@ -324,7 +334,10 @@
           opening.type =
             "v5_alert_open";
 
-          opening.meta = { type };
+          opening.meta = {
+            type,
+            source: "blockquote"
+          };
 
           let depth = 1;
 
@@ -393,8 +406,10 @@
 
         return renderAlertOpen(
           type,
-          language
+          language,
+          tokens[index].meta?.source
         );
+
       };
 
     md.renderer.rules.v5_alert_close =
