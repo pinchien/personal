@@ -82,7 +82,14 @@ jobs:
               f"Public manifest verified: {len(articles)} variants"
           )
           PY
+      
+            # Phase 7 Knowledge build
+      - name: Build Phase 7 Knowledge data
+        run: python3 scripts/build_knowledge.py
 
+      - name: Validate Phase 7 Knowledge data
+        run: python3 scripts/validate_knowledge.py
+          
       # 9. Remove development-only content
       # This modifies only the temporary runner workspace.
       - name: Remove non-public deployment files
@@ -157,6 +164,19 @@ jobs:
 
           test -s data/insights-manifest.json
           test -s data/featured-insights.json
+
+          # Phase 7 Knowledge files
+          test -s data/knowledge/manifest.json
+          test -s data/knowledge/search-index.json
+          test -s data/knowledge/graph-nodes.json
+          test -s data/knowledge/graph-edges.json
+          test -s data/knowledge/recommendation-index.json
+          test -s data/knowledge/concepts.json
+
+          # Phase 7 UI assets
+          test -s assets/knowledge-service.js
+          test -s assets/knowledge-ui.js
+          test -s assets/knowledge-ui.css          
 
           test ! -e content
           test ! -e scripts
