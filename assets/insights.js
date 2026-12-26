@@ -272,7 +272,29 @@
             "探索四大專業主題。"
           )}
         </p>
-      </section>
+            </section>
+
+      <nav
+        class="insights-knowledge-links"
+        aria-label="${label(
+          "Knowledge exploration",
+          "知識探索"
+        )}"
+      >
+        <a href="#/knowledge">
+          ${label(
+            "Knowledge Assistant",
+            "知識探索助手"
+          )}
+        </a>
+
+        <a href="#/knowledge-graph">
+          ${label(
+            "Knowledge Graph",
+            "知識圖譜"
+          )}
+        </a>
+      </nav>
 
       ${featuredHtml}
 
