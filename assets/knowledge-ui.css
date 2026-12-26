@@ -1,2 +1,36 @@
 .kg-explorer{max-width:1100px;margin:2rem auto;padding:1rem;color:var(--text,#263238)}.kg-controls{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center}.kg-controls input{padding:.65rem;max-width:100%}.kg-controls button,.kg-nodes button{cursor:pointer;padding:.6rem;border:1px solid var(--line,#dedbd5);border-radius:6px;background:var(--surface,#fff);color:inherit}.kg-card{padding:1rem;margin:1rem 0;border:1px solid var(--line,#dedbd5);border-radius:8px}.kg-nodes{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.5rem}.kg-nodes button{width:100%;text-align:left}.kg-explorer :focus-visible{outline:3px solid var(--gold,#ae8858);outline-offset:3px}@media(max-width:680px){.kg-nodes{display:block}.kg-nodes li{margin:.5rem 0}}@media(prefers-reduced-motion:reduce){.kg-explorer *{animation:none!important;transition:none!important}}
 .kg-graph{max-width:100%;overflow:hidden;border:1px solid var(--line,#dedbd5);border-radius:8px}.kg-graph svg{display:block;width:100%;height:auto;min-height:240px}
+/* Phase 7 Knowledge UI - Dark Mode */
+
+html[data-theme="dark"] #main {
+  color: #f5f5f5;
+}
+
+html[data-theme="dark"] #main h1,
+html[data-theme="dark"] #main h2,
+html[data-theme="dark"] #main h3,
+html[data-theme="dark"] #main p,
+html[data-theme="dark"] #main label,
+html[data-theme="dark"] #main a {
+  color: #f5f5f5;
+}
+
+html[data-theme="dark"] #main input {
+  background-color: #1e293b;
+  color: #ffffff;
+  border: 1px solid #94a3b8;
+}
+
+html[data-theme="dark"] #main input::placeholder {
+  color: #cbd5e1;
+}
+
+html[data-theme="dark"] #main button {
+  background-color: #263548;
+  color: #ffffff;
+  border: 1px solid #94a3b8;
+}
+
+html[data-theme="dark"] #main button:hover {
+  background-color: #344861;
+}
