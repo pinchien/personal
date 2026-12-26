@@ -152,6 +152,117 @@
     return state.src.slice(start, end);
   }
 
+    /**
+   * Container alert:
+   *
+   * :::tip
+   * Content
+   * :::
+   *
+   * Supports NOTE, TIP, IMPORTANT,
+   * WARNING and CAUTION.
+   */
+  function installContainerAlerts(md) {
+    md.block.ruler.before(
+      "paragraph",
+      "v5_container_alert",
+      function (state, startLine, endLine, silent) {
+        if (
+          state.sCount[startLine] <
+          state.blkIndent
+        ) {
+          return false;
+        }
+
+        const marker = getLine(
+          state,
+          startLine
+        ).trim();
+
+        const match = marker.match(
+          /^:::(NOTE|TIP|IMPORTANT|WARNING|CAUTION)$/i
+        );
+
+        if (!match) {
+          return false;
+        }
+
+        const type = match[1].toUpperCase();
+
+        let closeLine = startLine + 1;
+
+        while (closeLine < endLine) {
+          const line = getLine(
+            state,
+            closeLine
+          ).trim();
+
+          if (line === ":::") {
+            break;
+          }
+
+          closeLine++;
+        }
+
+        // No closing marker: leave the source unchanged.
+        if (closeLine >= endLine) {
+          return false;
+        }
+
+        if (silent) {
+          return true;
+        }
+
+        const content = state.getLines(
+          startLine + 1,
+          closeLine,
+          state.blkIndent,
+          false
+        );
+
+        const openToken = state.push(
+          "v5_alert_open",
+          "",
+          1
+        );
+
+        openToken.block = true;
+        openToken.meta = {
+          type,
+          source: "container"
+        };
+
+        const inlineToken = state.push(
+          "inline",
+          "",
+          0
+        );
+
+        inlineToken.content = content.trim();
+        inlineToken.children = [];
+
+        state.md.inline.parse(
+          inlineToken.content,
+          state.md,
+          state.env,
+          inlineToken.children
+        );
+
+        const closeToken = state.push(
+          "v5_alert_close",
+          "",
+          -1
+        );
+
+        closeToken.block = true;
+
+        state.line = closeLine + 1;
+
+        return true;
+      }
+    );
+  }
+
   /**
    * Legacy alert:
    *
